@@ -1,44 +1,44 @@
 {
- "updated": "2026-11-16T19:30:35Z",
+ "updated": "2026-11-17T18:27:51Z",
  "record": {
-  "frozen": 129,
-  "settled": 129,
+  "frozen": 130,
+  "settled": 130,
   "pending": 0,
   "missed": 20,
-  "gm": 10.17,
-  "vm": 9.79,
-  "gt": 10.87,
-  "vt": 10.25,
+  "gm": 10.1,
+  "vm": 9.78,
+  "gt": 10.79,
+  "vt": 10.2,
   "ats": [
-   63,
+   64,
    58,
    3
   ],
   "ou": [
-   64,
+   65,
    64,
    0
   ],
   "su": [
-   89,
+   90,
    39
   ],
   "fav": [
    92,
-   36,
+   37,
    0
   ],
-  "brier": 0.2147,
-  "brier_n": 128,
+  "brier": 0.2145,
+  "brier_n": 129,
   "clv": {
    "n": 61,
    "toward": 34,
    "pts": 0.21
   },
   "clv_total": {
-   "n": 58,
-   "toward": 28,
-   "pts": 0.0
+   "n": 59,
+   "toward": 29,
+   "pts": 0.02
   }
  },
  "entries": {
@@ -7329,12 +7329,12 @@
   },
   "401873065": {
    "id": "401873065",
-   "frozen": false,
+   "frozen": true,
    "a": "LAC",
    "h": "BAL",
    "kickoff": "2026-11-17T01:15Z",
    "last": {
-    "at": "2026-11-16T19:30:35Z",
+    "at": "2026-11-17T01:06:10Z",
     "spread": -4.5,
     "ou": 39.5,
     "det": "BAL -4.5"
@@ -7346,7 +7346,7 @@
     "det": "BAL -4.5"
    },
    "call": {
-    "at": "2026-11-16T19:30:35Z",
+    "at": "2026-11-17T01:06:10Z",
     "v": {
      "pregame": 1,
      "live": 1,
@@ -7369,7 +7369,18 @@
     "pa": 21.5
    },
    "season": 2026,
-   "week": 10
+   "week": 10,
+   "frozen_at": "2026-11-17T01:16:24Z",
+   "final": {
+    "a": 23,
+    "h": 20,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -4.5,
+    "ou": 39.5,
+    "src": "nflverse"
+   }
   }
  },
  "note": "Each call is the last GridIron prediction recorded before kickoff; the first line is the first one GridIron saw, not necessarily the opening line; the entry is GridIron's first call made beside a line, kept for good. Closing lines and scores come from nflverse."

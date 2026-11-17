@@ -1,8 +1,8 @@
 {
- "review": "R2026-09",
+ "review": "R2026-10",
  "cutoff": [
   2026,
-  9
+  10
  ],
  "candidates": [
   "live_market_total|full",

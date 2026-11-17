@@ -5,9 +5,9 @@
    "changes": {},
    "last_cutoff": [
     2026,
-    9
+    10
    ],
-   "last_games": 2007
+   "last_games": 2021
   },
   "live": {
    "pending": {
@@ -34,9 +34,9 @@
    },
    "last_cutoff": [
     2026,
-    9
+    10
    ],
-   "last_games": 2007
+   "last_games": 2021
   },
   "players": {
    "pending": {
@@ -71,6 +71,14 @@
       18
      ],
      "games": 27165
+    },
+    "pl_script|big|-": {
+     "review": "R2026-10",
+     "cutoff": [
+      2026,
+      10
+     ],
+     "games": 29618
     }
    },
    "changes": {
@@ -95,9 +103,9 @@
    },
    "last_cutoff": [
     2026,
-    9
+    10
    ],
-   "last_games": 29381
+   "last_games": 29618
   }
  }
 }
