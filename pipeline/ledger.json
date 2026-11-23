@@ -1,44 +1,44 @@
 {
- "updated": "2026-11-17T18:27:51Z",
+ "updated": "2026-11-23T21:12:42Z",
  "record": {
-  "frozen": 130,
-  "settled": 130,
+  "frozen": 141,
+  "settled": 141,
   "pending": 0,
-  "missed": 20,
-  "gm": 10.1,
-  "vm": 9.78,
-  "gt": 10.79,
+  "missed": 21,
+  "gm": 9.96,
+  "vm": 9.6,
+  "gt": 10.83,
   "vt": 10.2,
   "ats": [
-   64,
-   58,
+   68,
+   65,
    3
   ],
   "ou": [
-   65,
-   64,
+   68,
+   71,
    0
   ],
   "su": [
-   90,
-   39
+   98,
+   42
   ],
   "fav": [
-   92,
-   37,
+   100,
+   40,
    0
   ],
-  "brier": 0.2145,
-  "brier_n": 129,
+  "brier": 0.2125,
+  "brier_n": 140,
   "clv": {
-   "n": 61,
-   "toward": 34,
-   "pts": 0.21
+   "n": 68,
+   "toward": 38,
+   "pts": 0.24
   },
   "clv_total": {
-   "n": 59,
-   "toward": 29,
-   "pts": 0.02
+   "n": 68,
+   "toward": 35,
+   "pts": 0.06
   }
  },
  "entries": {
@@ -7381,6 +7381,675 @@
     "ou": 39.5,
     "src": "nflverse"
    }
+  },
+  "401873066": {
+   "id": "401873066",
+   "frozen": false,
+   "a": "IND",
+   "h": "HOU",
+   "kickoff": "2026-11-20T01:15Z",
+   "missed": "no GridIron call was recorded before kickoff",
+   "final": {
+    "a": 3,
+    "h": 26,
+    "src": "nflverse"
+   },
+   "season": 2026,
+   "week": 11,
+   "close": {
+    "spread": -12.5,
+    "ou": 44.5,
+    "src": "nflverse"
+   }
+  },
+  "401873067": {
+   "id": "401873067",
+   "frozen": true,
+   "a": "ARI",
+   "h": "KC",
+   "kickoff": "2026-11-22T18:00Z",
+   "last": {
+    "at": "2026-11-20T06:01:18Z",
+    "spread": -16.5,
+    "ou": 40.5,
+    "det": "KC -16.5"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -16.5,
+    "ou": 40.5,
+    "det": "KC -16.5"
+   },
+   "call": {
+    "at": "2026-11-20T06:01:18Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -14.5,
+    "tot": 46.5,
+    "wp": 92,
+    "ph": 30.5,
+    "pa": 15.9,
+    "bsp": -16.0,
+    "btot": 41.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -16.5,
+    "ou": 40.5,
+    "ph": 30.5,
+    "pa": 15.9
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:13:44Z",
+   "final": {
+    "a": 7,
+    "h": 34,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -15.5,
+    "ou": 40.5,
+    "src": "nflverse"
+   }
+  },
+  "401873068": {
+   "id": "401873068",
+   "frozen": true,
+   "a": "BAL",
+   "h": "CAR",
+   "kickoff": "2026-11-22T18:00Z",
+   "last": {
+    "at": "2026-11-20T06:01:18Z",
+    "spread": -3.0,
+    "ou": 43.5,
+    "det": "CAR -3"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -3.0,
+    "ou": 43.5,
+    "det": "CAR -3"
+   },
+   "call": {
+    "at": "2026-11-20T06:01:18Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -5.5,
+    "tot": 46.0,
+    "wp": 68,
+    "ph": 25.6,
+    "pa": 20.4,
+    "bsp": -3.5,
+    "btot": 44.0
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -3.0,
+    "ou": 43.5,
+    "ph": 25.6,
+    "pa": 20.4
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:13:44Z",
+   "final": {
+    "a": 33,
+    "h": 35,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -2.5,
+    "ou": 44.5,
+    "src": "nflverse"
+   }
+  },
+  "401873070": {
+   "id": "401873070",
+   "frozen": true,
+   "a": "MIA",
+   "h": "BUF",
+   "kickoff": "2026-11-22T18:00Z",
+   "last": {
+    "at": "2026-11-20T06:01:18Z",
+    "spread": -16.5,
+    "ou": 44.5,
+    "det": "BUF -16.5"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -16.5,
+    "ou": 44.5,
+    "det": "BUF -16.5"
+   },
+   "call": {
+    "at": "2026-11-20T06:01:18Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -14.5,
+    "tot": 47.0,
+    "wp": 92,
+    "ph": 30.8,
+    "pa": 16.3,
+    "bsp": -16.0,
+    "btot": 45.0
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -16.5,
+    "ou": 44.5,
+    "ph": 30.8,
+    "pa": 16.3
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:13:44Z",
+   "final": {
+    "a": 9,
+    "h": 26,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -16.5,
+    "ou": 45.5,
+    "src": "nflverse"
+   }
+  },
+  "401873071": {
+   "id": "401873071",
+   "frozen": true,
+   "a": "NO",
+   "h": "CHI",
+   "kickoff": "2026-11-22T18:00Z",
+   "last": {
+    "at": "2026-11-20T06:01:18Z",
+    "spread": -11.5,
+    "ou": 48.5,
+    "det": "CHI -11.5"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -11.5,
+    "ou": 48.5,
+    "det": "CHI -11.5"
+   },
+   "call": {
+    "at": "2026-11-20T06:01:18Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -7.5,
+    "tot": 47.5,
+    "wp": 76,
+    "ph": 27.5,
+    "pa": 20.0,
+    "bsp": -11.0,
+    "btot": 48.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -11.5,
+    "ou": 48.5,
+    "ph": 27.5,
+    "pa": 20.0
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:13:44Z",
+   "final": {
+    "a": 13,
+    "h": 21,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -11.5,
+    "ou": 47.5,
+    "src": "nflverse"
+   }
+  },
+  "401873072": {
+   "id": "401873072",
+   "frozen": true,
+   "a": "TB",
+   "h": "DET",
+   "kickoff": "2026-11-22T18:00Z",
+   "last": {
+    "at": "2026-11-20T06:01:18Z",
+    "spread": -6.0,
+    "ou": 45.5,
+    "det": "DET -6"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -6.0,
+    "ou": 45.5,
+    "det": "DET -6"
+   },
+   "call": {
+    "at": "2026-11-20T06:01:18Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -4.5,
+    "tot": 45.5,
+    "wp": 65,
+    "ph": 24.9,
+    "pa": 20.5,
+    "bsp": -6.0,
+    "btot": 45.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -6.0,
+    "ou": 45.5,
+    "ph": 24.9,
+    "pa": 20.5
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:13:44Z",
+   "final": {
+    "a": 21,
+    "h": 31,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -3.5,
+    "ou": 48.5,
+    "src": "nflverse"
+   }
+  },
+  "401873073": {
+   "id": "401873073",
+   "frozen": true,
+   "a": "TEN",
+   "h": "DAL",
+   "kickoff": "2026-11-22T18:00Z",
+   "last": {
+    "at": "2026-11-20T06:01:18Z",
+    "spread": -8.5,
+    "ou": 54.5,
+    "det": "DAL -8.5"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -8.5,
+    "ou": 55.5,
+    "det": "DAL -8.5"
+   },
+   "call": {
+    "at": "2026-11-20T06:01:18Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -6.5,
+    "tot": 55.0,
+    "wp": 72,
+    "ph": 30.7,
+    "pa": 24.3,
+    "bsp": -8.0,
+    "btot": 54.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -8.5,
+    "ou": 55.5,
+    "ph": 30.7,
+    "pa": 24.3
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:13:44Z",
+   "final": {
+    "a": 30,
+    "h": 51,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -7.5,
+    "ou": 55.5,
+    "src": "nflverse"
+   }
+  },
+  "401873076": {
+   "id": "401873076",
+   "frozen": true,
+   "a": "PIT",
+   "h": "PHI",
+   "kickoff": "2026-11-22T18:00Z",
+   "last": {
+    "at": "2026-11-20T06:01:18Z",
+    "spread": 3.5,
+    "ou": 38.5,
+    "det": "PIT -3.5"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": 4.5,
+    "ou": 38.5,
+    "det": "PIT -4.5"
+   },
+   "call": {
+    "at": "2026-11-20T06:01:18Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": 6.0,
+    "tot": 41.0,
+    "wp": 27,
+    "ph": 17.6,
+    "pa": 23.4,
+    "bsp": 4.0,
+    "btot": 39.0
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": 4.5,
+    "ou": 38.5,
+    "ph": 17.6,
+    "pa": 23.4
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:13:44Z",
+   "final": {
+    "a": 16,
+    "h": 19,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": 3.5,
+    "ou": 37.5,
+    "src": "nflverse"
+   }
+  },
+  "401873074": {
+   "id": "401873074",
+   "frozen": true,
+   "a": "NYJ",
+   "h": "LAC",
+   "kickoff": "2026-11-22T21:05Z",
+   "last": {
+    "at": "2026-11-20T06:01:18Z",
+    "spread": -3.0,
+    "ou": 41.5,
+    "det": "LAC -3"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -3.0,
+    "ou": 41.5,
+    "det": "LAC -3"
+   },
+   "call": {
+    "at": "2026-11-20T06:01:18Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -2.5,
+    "tot": 43.0,
+    "wp": 59,
+    "ph": 22.9,
+    "pa": 20.2,
+    "bsp": -3.0,
+    "btot": 41.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -3.0,
+    "ou": 41.5,
+    "ph": 22.9,
+    "pa": 20.2
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:13:44Z",
+   "final": {
+    "a": 27,
+    "h": 24,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -3.0,
+    "ou": 43.5,
+    "src": "nflverse"
+   }
+  },
+  "401873069": {
+   "id": "401873069",
+   "frozen": true,
+   "a": "JAX",
+   "h": "NYG",
+   "kickoff": "2026-11-22T21:25Z",
+   "last": {
+    "at": "2026-11-20T06:01:18Z",
+    "spread": 6.0,
+    "ou": 46.5,
+    "det": "JAX -6"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": 6.0,
+    "ou": 46.5,
+    "det": "JAX -6"
+   },
+   "call": {
+    "at": "2026-11-20T06:01:18Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": 9.5,
+    "tot": 47.0,
+    "wp": 16,
+    "ph": 18.8,
+    "pa": 28.4,
+    "bsp": 6.5,
+    "btot": 46.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": 6.0,
+    "ou": 46.5,
+    "ph": 18.8,
+    "pa": 28.4
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:13:44Z",
+   "final": {
+    "a": 18,
+    "h": 23,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": 6.0,
+    "ou": 45.5,
+    "src": "nflverse"
+   }
+  },
+  "401873075": {
+   "id": "401873075",
+   "frozen": true,
+   "a": "LV",
+   "h": "DEN",
+   "kickoff": "2026-11-22T21:25Z",
+   "last": {
+    "at": "2026-11-20T06:01:18Z",
+    "spread": -10.5,
+    "ou": 40.5,
+    "det": "DEN -10.5"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -10.5,
+    "ou": 40.5,
+    "det": "DEN -10.5"
+   },
+   "call": {
+    "at": "2026-11-20T06:01:18Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -10.0,
+    "tot": 46.0,
+    "wp": 83,
+    "ph": 28.1,
+    "pa": 18.0,
+    "bsp": -10.5,
+    "btot": 41.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -10.5,
+    "ou": 40.5,
+    "ph": 28.1,
+    "pa": 18.0
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:13:44Z",
+   "final": {
+    "a": 24,
+    "h": 38,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -11.5,
+    "ou": 41.5,
+    "src": "nflverse"
+   }
+  },
+  "401873077": {
+   "id": "401873077",
+   "frozen": true,
+   "a": "MIN",
+   "h": "SF",
+   "kickoff": "2026-11-23T01:20Z",
+   "last": {
+    "at": "2026-11-23T01:13:44Z",
+    "spread": -4.5,
+    "ou": 45.5,
+    "det": "SF -4.5"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -3.5,
+    "ou": 46.5,
+    "det": "SF -3.5"
+   },
+   "call": {
+    "at": "2026-11-23T01:13:44Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -6.0,
+    "tot": 42.0,
+    "wp": 71,
+    "ph": 24.0,
+    "pa": 18.0,
+    "bsp": -4.5,
+    "btot": 45.0
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": -3.5,
+    "ou": 46.5,
+    "ph": 24.0,
+    "pa": 18.0
+   },
+   "season": 2026,
+   "week": 11,
+   "frozen_at": "2026-11-23T01:23:55Z",
+   "final": {
+    "a": 10,
+    "h": 35,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -4.5,
+    "ou": 44.5,
+    "src": "nflverse"
+   }
+  },
+  "401873078": {
+   "id": "401873078",
+   "frozen": false,
+   "a": "CIN",
+   "h": "WSH",
+   "kickoff": "2026-11-24T01:15Z",
+   "last": {
+    "at": "2026-11-23T21:12:42Z",
+    "spread": 6.0,
+    "ou": 54.5,
+    "det": "CIN -6"
+   },
+   "first": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": 6.0,
+    "ou": 53.5,
+    "det": "CIN -6"
+   },
+   "call": {
+    "at": "2026-11-23T21:12:42Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": 4.5,
+    "tot": 53.0,
+    "wp": 31,
+    "ph": 24.2,
+    "pa": 28.9,
+    "bsp": 6.0,
+    "btot": 54.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-20T04:13:55Z",
+    "spread": 6.0,
+    "ou": 53.5,
+    "ph": 24.2,
+    "pa": 28.9
+   },
+   "season": 2026,
+   "week": 11
   }
  },
  "note": "Each call is the last GridIron prediction recorded before kickoff; the first line is the first one GridIron saw, not necessarily the opening line; the entry is GridIron's first call made beside a line, kept for good. Closing lines and scores come from nflverse."
