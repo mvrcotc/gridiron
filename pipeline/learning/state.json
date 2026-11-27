@@ -5,9 +5,9 @@
    "changes": {},
    "last_cutoff": [
     2026,
-    10
+    11
    ],
-   "last_games": 2021
+   "last_games": 2034
   },
   "live": {
    "pending": {
@@ -34,9 +34,9 @@
    },
    "last_cutoff": [
     2026,
-    10
+    11
    ],
-   "last_games": 2021
+   "last_games": 2034
   },
   "players": {
    "pending": {
@@ -99,13 +99,14 @@
       "how": "auto",
       "version": 3
      }
-    ]
+    ],
+    "pl_script": []
    },
    "last_cutoff": [
     2026,
-    10
+    11
    ],
-   "last_games": 29618
+   "last_games": 29846
   }
  }
 }

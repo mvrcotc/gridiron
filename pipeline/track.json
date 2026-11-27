@@ -6,55 +6,55 @@
   "gt": 10.59,
   "vt": 10.36,
   "su": 63,
-  "ats": 50.0,
+  "ats": 49.9,
   "atsn": 1828,
-  "atsw": 914,
+  "atsw": 913,
   "ou": 50.4,
   "oun": 1854
  },
  "by": {
   "2019": {
    "n": 256,
-   "gm": 10.75,
+   "gm": 10.76,
    "vm": 10.21,
    "gt": 10.91,
    "vt": 10.83,
    "su": 60,
-   "ats": 49.2,
+   "ats": 50.0,
    "atsn": 246,
-   "atsw": 121,
-   "ou": 52.9,
+   "atsw": 123,
+   "ou": 51.8,
    "oun": 255
   },
   "2020": {
    "n": 256,
-   "gm": 10.17,
+   "gm": 10.18,
    "vm": 9.83,
    "gt": 10.59,
    "vt": 10.15,
    "su": 67,
-   "ats": 51.6,
+   "ats": 51.2,
    "atsn": 256,
-   "atsw": 132,
-   "ou": 51.4,
+   "atsw": 131,
+   "ou": 51.8,
    "oun": 251
   },
   "2021": {
    "n": 272,
-   "gm": 11.02,
+   "gm": 11.03,
    "vm": 10.78,
-   "gt": 11.15,
+   "gt": 11.14,
    "vt": 10.79,
    "su": 62,
-   "ats": 55.2,
+   "ats": 54.9,
    "atsn": 268,
-   "atsw": 148,
+   "atsw": 147,
    "ou": 48.3,
    "oun": 269
   },
   "2022": {
    "n": 271,
-   "gm": 9.15,
+   "gm": 9.14,
    "vm": 8.74,
    "gt": 10.57,
    "vt": 10.39,
@@ -62,33 +62,33 @@
    "ats": 47.9,
    "atsn": 261,
    "atsw": 125,
-   "ou": 47.8,
+   "ou": 46.6,
    "oun": 268
   },
   "2023": {
    "n": 272,
-   "gm": 10.57,
+   "gm": 10.56,
    "vm": 9.9,
-   "gt": 10.46,
+   "gt": 10.45,
    "vt": 10.24,
    "su": 58,
    "ats": 47.3,
    "atsn": 258,
    "atsw": 122,
-   "ou": 51.1,
+   "ou": 50.7,
    "oun": 270
   },
   "2024": {
    "n": 272,
    "gm": 9.93,
    "vm": 9.61,
-   "gt": 9.87,
+   "gt": 9.88,
    "vt": 9.73,
    "su": 69,
-   "ats": 49.6,
+   "ats": 49.3,
    "atsn": 268,
-   "atsw": 133,
-   "ou": 52.4,
+   "atsw": 132,
+   "ou": 53.9,
    "oun": 269
   },
   "2025": {
@@ -101,13 +101,13 @@
    "ats": 49.1,
    "atsn": 271,
    "atsw": 133,
-   "ou": 49.3,
+   "ou": 49.6,
    "oun": 272
   }
  },
  "wk1": {
   "n": 112,
-  "gm": 9.81,
+  "gm": 9.82,
   "vm": 9.67,
   "gt": 10.35,
   "vt": 10.25,
@@ -125,10 +125,10 @@
   "gt": 10.31,
   "vt": 10.12,
   "su": 63,
-  "ats": 48.7,
+  "ats": 48.6,
   "atsn": 797,
-  "atsw": 388,
-  "ou": 50.9,
+  "atsw": 387,
+  "ou": 51.4,
   "oun": 811
  },
  "ptsfit": {
@@ -154,7 +154,7 @@
    "v": "priced",
    "t": null,
    "n": 2895,
-   "s": "The same conditions barely move game totals, and the market prices them. GridIron adds no conditions adjustment to its totals: hand-set adjustments left held-out error unchanged (10.311 vs 10.313 with none) and adjustments fitted on 2019-22 made it worse (10.372). The learning loop re-tests this every week."
+   "s": "The same conditions barely move game totals, and the market prices them. GridIron adds no conditions adjustment to its totals: hand-set adjustments left held-out error unchanged (10.312 vs 10.312 with none) and adjustments fitted on 2019-22 made it worse (10.371). The learning loop re-tests this every week."
   },
   {
    "k": "Venue home-field edge",
@@ -162,7 +162,7 @@
    "v": "real",
    "t": 4.2,
    "n": 4038,
-   "s": "Real in raw results: a venue measured 4 points friendlier than average predicts about +1.6 points of home margin. But the team ratings already absorb it \u2014 adding per-venue edges on top barely moved held-out 2023-25 margin error (10.268 vs 10.269), far short of earning a weight, so GridIron uses one flat 1.2-point edge, and none at neutral sites. The learning loop re-tests a venue edge every week; it has to earn its weight."
+   "s": "Real in raw results: a venue measured 4 points friendlier than average predicts about +1.6 points of home margin. But the team ratings already absorb it \u2014 adding per-venue edges on top made held-out 2023-25 margin error worse (10.267 vs 10.267), so GridIron uses one flat 1.2-point edge, and none at neutral sites. The learning loop re-tests a venue edge every week; it has to earn its weight."
   },
   {
    "k": "Referee crew tendency",
@@ -207,75 +207,69 @@
  },
  "note_scope": "Two different questions get asked of every factor here: does it change what happens on the field, and does it beat the price. A factor can be emphatically yes on the first and no on the second.",
  "wpcal": {
-  "err": 3.56,
+  "err": 3.7,
   "bands": [
    {
     "b": 10,
-    "n": 74,
+    "n": 69,
     "p": 16.2,
-    "a": 32.4
+    "a": 31.9
    },
    {
     "b": 20,
-    "n": 151,
+    "n": 153,
     "p": 25.6,
-    "a": 27.5
+    "a": 27.8
    },
    {
     "b": 30,
     "n": 240,
-    "p": 35.5,
+    "p": 35.6,
     "a": 40.2
    },
    {
     "b": 40,
-    "n": 372,
-    "p": 44.8,
-    "a": 45.2
+    "n": 379,
+    "p": 45.0,
+    "a": 45.6
    },
    {
     "b": 50,
-    "n": 393,
+    "n": 399,
     "p": 54.8,
-    "a": 49.7
+    "a": 49.4
    },
    {
     "b": 60,
-    "n": 290,
+    "n": 286,
     "p": 64.8,
-    "a": 68.8
+    "a": 69.6
    },
    {
     "b": 70,
     "n": 200,
-    "p": 74.7,
-    "a": 74.0
+    "p": 74.5,
+    "a": 73.0
    },
    {
     "b": 80,
-    "n": 119,
+    "n": 122,
     "p": 84.1,
-    "a": 80.7
-   },
-   {
-    "b": 90,
-    "n": 25,
-    "p": 91.4,
-    "a": 96.0
+    "a": 82.8
    }
   ]
  },
  "qb": {
   "k": 3.9,
   "n": 539,
-  "s": "A backup under centre is worth 3.9 points of margin, fitted on 2019-22. A starter counts as the usual one when he has the most starts so far this season \u2014 all anyone can know at kickoff. On the 245 held-out 2023-25 games that involved a backup, the term cut GridIron\u2019s margin error from 10.22 to 10.15; the learning loop re-tests its size every week. An offseason quarterback change carried no measurable direction in week 1, so GridIron applies nothing for it and simply flags it."
+  "s": "A backup under centre is worth 3.9 points of margin, fitted on 2019-22. A starter counts as the usual one when he has the most starts so far this season \u2014 all anyone can know at kickoff. On the 245 held-out 2023-25 games that involved a backup, the term cut GridIron\u2019s margin error from 10.23 to 10.14; the learning loop re-tests its size every week. An offseason quarterback change carried no measurable direction in week 1, so GridIron applies nothing for it and simply flags it."
  },
  "excluded": {
-  "margin_flat": 10.269,
-  "margin_venue": 10.268,
-  "total_none": 10.313,
-  "total_hand": 10.311,
-  "total_fitted": 10.372
+  "margin_flat": 10.267,
+  "margin_venue": 10.267,
+  "total_none": 10.312,
+  "total_hand": 10.312,
+  "total_fitted": 10.371
  },
  "asof": "Each game is predicted by the weights in force before its week (weights version 1)."
 }

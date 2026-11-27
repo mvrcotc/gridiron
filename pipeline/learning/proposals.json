@@ -1,15 +1,15 @@
 [
  {
-  "id": "R2026-10:live:live_market",
+  "id": "R2026-11:live:live_market",
   "model": "live",
   "category": "live_market",
   "name": "Betting line in the live margin",
   "title": "Betting line in the live margin off (GridIron's own margin) → betting line 100%, GridIron 0%",
   "status": "open",
-  "created": "2026-11-17",
+  "created": "2026-11-27",
   "cutoff": [
    2026,
-   10
+   11
   ],
   "reason": "switches a factor on",
   "from_params": {
@@ -31,10 +31,10 @@
     "w_market": 1.0
    }
   },
-  "summary": "Betting line in the live margin off (GridIron's own margin) → betting line 100%, GridIron 0%: win-probability log loss 0.4611 → 0.4513; 99.7% confidence after correcting for 7 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
+  "summary": "Betting line in the live margin off (GridIron's own margin) → betting line 100%, GridIron 0%: win-probability log loss 0.4593 → 0.4495; 99.6% confidence after correcting for 8 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
   "pros": [
    {
-    "text": "Lower win-probability log loss on 966 games it never saw: 0.4611 → 0.4513",
+    "text": "Lower win-probability log loss on 979 games it never saw: 0.4593 → 0.4495",
     "pts": 4.0
    },
    {
@@ -42,11 +42,11 @@
     "pts": 0.5
    },
    {
-    "text": "Also improves win-probability Brier score (0.1538 → 0.1497)",
+    "text": "Also improves win-probability Brier score (0.1532 → 0.1491)",
     "pts": 0.5
    },
    {
-    "text": "Also improves final-margin error (6.925 → 6.772)",
+    "text": "Also improves final-margin error (6.896 → 6.749)",
     "pts": 0.5
    }
   ],
@@ -61,19 +61,19 @@
    }
   ],
   "net": 2.5,
-  "m": 7
+  "m": 8
  },
  {
-  "id": "R2026-10:live:live_market_total",
+  "id": "R2026-11:live:live_market_total",
   "model": "live",
   "category": "live_market_total",
   "name": "Betting total in the live total",
   "title": "Betting total in the live total off (GridIron's own total) → betting line 100%, GridIron 0%",
   "status": "open",
-  "created": "2026-11-17",
+  "created": "2026-11-27",
   "cutoff": [
    2026,
-   10
+   11
   ],
   "reason": "switches a factor on",
   "from_params": {
@@ -91,11 +91,11 @@
     "w_market": 1.0
    }
   },
-  "summary": "Betting total in the live total off (GridIron's own total) → betting line 100%, GridIron 0%: final-total error 7.288 → 7.183; 99.7% confidence after correcting for 7 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
+  "summary": "Betting total in the live total off (GridIron's own total) → betting line 100%, GridIron 0%: final-total error 7.309 → 7.200; 99.6% confidence after correcting for 8 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
   "pros": [
    {
-    "text": "Lower final-total error on 966 games it never saw: 7.288 → 7.183",
-    "pts": 3.72
+    "text": "Lower final-total error on 979 games it never saw: 7.309 → 7.200",
+    "pts": 4.0
    },
    {
     "text": "Better in 4 seasons, more than the 3 required",
@@ -112,7 +112,54 @@
     "pts": 2.0
    }
   ],
-  "net": 1.22,
-  "m": 7
+  "net": 1.5,
+  "m": 8
+ },
+ {
+  "id": "R2026-11:players:pl_script",
+  "model": "players",
+  "category": "pl_script",
+  "name": "Game script",
+  "title": "Game script ×1 → ×0",
+  "status": "open",
+  "created": "2026-11-27",
+  "cutoff": [
+   2026,
+   11
+  ],
+  "reason": "switches a factor off",
+  "from_params": {
+   "script_scale": 1.0
+  },
+  "to_params": {
+   "script_scale": 0.0
+  },
+  "summary": "Game script ×1 → ×0: expected PPR points error 4.589 → 4.584; 98.5% confidence after correcting for 10 ideas tested (need 95%); better in 3 of 4 seasons with 500+ player-weeks",
+  "pros": [
+   {
+    "text": "Lower expected PPR points error on 16284 player-weeks it never saw: 4.589 → 4.584",
+    "pts": 2.47
+   },
+   {
+    "text": "Simpler: removes a factor",
+    "pts": 0.5
+   }
+  ],
+  "cons": [
+   {
+    "text": "Moves the weight 2.0 steps",
+    "pts": 1.0
+   },
+   {
+    "text": "Worse in 1 season",
+    "pts": 0.5
+   },
+   {
+    "text": "Evidence only just clears the bar",
+    "pts": 0.5
+   }
+  ],
+  "net": 0.97,
+  "m": 10
  }
 ]

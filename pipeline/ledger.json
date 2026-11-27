@@ -1,44 +1,44 @@
 {
- "updated": "2026-11-23T21:12:42Z",
+ "updated": "2026-11-27T18:51:57Z",
  "record": {
-  "frozen": 141,
-  "settled": 141,
+  "frozen": 142,
+  "settled": 142,
   "pending": 0,
-  "missed": 21,
-  "gm": 9.96,
-  "vm": 9.6,
+  "missed": 25,
+  "gm": 9.94,
+  "vm": 9.59,
   "gt": 10.83,
-  "vt": 10.2,
+  "vt": 10.22,
   "ats": [
-   68,
+   69,
    65,
    3
   ],
   "ou": [
-   68,
+   69,
    71,
    0
   ],
   "su": [
    98,
-   42
+   43
   ],
   "fav": [
    100,
-   40,
+   41,
    0
   ],
-  "brier": 0.2125,
-  "brier_n": 140,
+  "brier": 0.2143,
+  "brier_n": 141,
   "clv": {
    "n": 68,
    "toward": 38,
    "pts": 0.24
   },
   "clv_total": {
-   "n": 68,
+   "n": 69,
    "toward": 35,
-   "pts": 0.06
+   "pts": 0.04
   }
  },
  "entries": {
@@ -8009,12 +8009,12 @@
   },
   "401873078": {
    "id": "401873078",
-   "frozen": false,
+   "frozen": true,
    "a": "CIN",
    "h": "WSH",
    "kickoff": "2026-11-24T01:15Z",
    "last": {
-    "at": "2026-11-23T21:12:42Z",
+    "at": "2026-11-24T01:07:50Z",
     "spread": 6.0,
     "ou": 54.5,
     "det": "CIN -6"
@@ -8026,7 +8026,7 @@
     "det": "CIN -6"
    },
    "call": {
-    "at": "2026-11-23T21:12:42Z",
+    "at": "2026-11-24T01:07:50Z",
     "v": {
      "pregame": 1,
      "live": 1,
@@ -8049,7 +8049,626 @@
     "pa": 28.9
    },
    "season": 2026,
-   "week": 11
+   "week": 11,
+   "frozen_at": "2026-11-24T01:17:57Z",
+   "final": {
+    "a": 20,
+    "h": 22,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": 6.0,
+    "ou": 54.5,
+    "src": "nflverse"
+   }
+  },
+  "401873079": {
+   "id": "401873079",
+   "frozen": false,
+   "a": "GB",
+   "h": "LAR",
+   "kickoff": "2026-11-26T01:00Z",
+   "missed": "no GridIron call was recorded before kickoff",
+   "final": {
+    "a": 13,
+    "h": 26,
+    "src": "nflverse"
+   },
+   "season": 2026,
+   "week": 12,
+   "close": {
+    "spread": -2.5,
+    "ou": 43.5,
+    "src": "nflverse"
+   }
+  },
+  "401873081": {
+   "id": "401873081",
+   "frozen": false,
+   "a": "CHI",
+   "h": "DET",
+   "kickoff": "2026-11-26T18:00Z",
+   "missed": "no GridIron call was recorded before kickoff",
+   "final": {
+    "a": 39,
+    "h": 35,
+    "src": "nflverse"
+   },
+   "season": 2026,
+   "week": 12,
+   "close": {
+    "spread": 1.5,
+    "ou": 56.5,
+    "src": "nflverse"
+   }
+  },
+  "401873080": {
+   "id": "401873080",
+   "frozen": false,
+   "a": "PHI",
+   "h": "DAL",
+   "kickoff": "2026-11-26T21:30Z",
+   "missed": "no GridIron call was recorded before kickoff",
+   "final": {
+    "a": 39,
+    "h": 38,
+    "src": "nflverse"
+   },
+   "season": 2026,
+   "week": 12,
+   "close": {
+    "spread": -8.5,
+    "ou": 49.5,
+    "src": "nflverse"
+   }
+  },
+  "401873082": {
+   "id": "401873082",
+   "frozen": false,
+   "a": "KC",
+   "h": "BUF",
+   "kickoff": "2026-11-27T01:20Z",
+   "missed": "no GridIron call was recorded before kickoff",
+   "final": {
+    "a": 10,
+    "h": 13,
+    "src": "nflverse"
+   },
+   "season": 2026,
+   "week": 12,
+   "close": {
+    "spread": -3.0,
+    "ou": 46.5,
+    "src": "nflverse"
+   }
+  },
+  "401873083": {
+   "id": "401873083",
+   "frozen": false,
+   "a": "DEN",
+   "h": "PIT",
+   "kickoff": "2026-11-27T20:00Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 4.5,
+    "ou": 36.5,
+    "det": "DEN -4.5"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 4.5,
+    "ou": 36.5,
+    "det": "DEN -4.5"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": 4.5,
+    "tot": 43.5,
+    "wp": 32,
+    "ph": 19.6,
+    "pa": 24.1,
+    "bsp": 4.5,
+    "btot": 37.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 4.5,
+    "ou": 36.5,
+    "ph": 19.6,
+    "pa": 24.1
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873084": {
+   "id": "401873084",
+   "frozen": false,
+   "a": "ATL",
+   "h": "MIN",
+   "kickoff": "2026-11-29T18:00Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -7.0,
+    "ou": 41.5,
+    "det": "MIN -7"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -7.0,
+    "ou": 41.5,
+    "det": "MIN -7"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -1.0,
+    "tot": 38.0,
+    "wp": 52,
+    "ph": 19.5,
+    "pa": 18.7,
+    "bsp": -6.0,
+    "btot": 41.0
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -7.0,
+    "ou": 41.5,
+    "ph": 19.5,
+    "pa": 18.7
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873085": {
+   "id": "401873085",
+   "frozen": false,
+   "a": "BAL",
+   "h": "HOU",
+   "kickoff": "2026-11-29T18:00Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -6.5,
+    "ou": 47.5,
+    "det": "HOU -6.5"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -6.5,
+    "ou": 47.5,
+    "det": "HOU -6.5"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -9.0,
+    "tot": 47.0,
+    "wp": 79,
+    "ph": 28.0,
+    "pa": 19.2,
+    "bsp": -7.0,
+    "btot": 47.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -6.5,
+    "ou": 47.5,
+    "ph": 28.0,
+    "pa": 19.2
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873087": {
+   "id": "401873087",
+   "frozen": false,
+   "a": "NO",
+   "h": "CIN",
+   "kickoff": "2026-11-29T18:00Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -10.0,
+    "ou": 48.5,
+    "det": "CIN -10"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -10.0,
+    "ou": 48.5,
+    "det": "CIN -10"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -6.5,
+    "tot": 49.5,
+    "wp": 73,
+    "ph": 28.1,
+    "pa": 21.4,
+    "bsp": -9.5,
+    "btot": 48.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -10.0,
+    "ou": 48.5,
+    "ph": 28.1,
+    "pa": 21.4
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873088": {
+   "id": "401873088",
+   "frozen": false,
+   "a": "NYG",
+   "h": "IND",
+   "kickoff": "2026-11-29T18:00Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 6.0,
+    "ou": 41.5,
+    "det": "NYG -6"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 6.0,
+    "ou": 41.5,
+    "det": "NYG -6"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": 3.5,
+    "tot": 43.5,
+    "wp": 35,
+    "ph": 20.1,
+    "pa": 23.5,
+    "bsp": 5.5,
+    "btot": 42.0
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 6.0,
+    "ou": 41.5,
+    "ph": 20.1,
+    "pa": 23.5
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873089": {
+   "id": "401873089",
+   "frozen": false,
+   "a": "NYJ",
+   "h": "MIA",
+   "kickoff": "2026-11-29T18:00Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 5.5,
+    "ou": 39.5,
+    "det": "NYJ -5.5"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 5.5,
+    "ou": 39.5,
+    "det": "NYJ -5.5"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": 2.5,
+    "tot": 43.0,
+    "wp": 39,
+    "ph": 20.4,
+    "pa": 22.7,
+    "bsp": 5.0,
+    "btot": 40.0
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 5.5,
+    "ou": 39.5,
+    "ph": 20.4,
+    "pa": 22.7
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873090": {
+   "id": "401873090",
+   "frozen": false,
+   "a": "TEN",
+   "h": "JAX",
+   "kickoff": "2026-11-29T18:00Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -14.0,
+    "ou": 48.5,
+    "det": "JAX -14"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -14.0,
+    "ou": 48.5,
+    "det": "JAX -14"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -13.5,
+    "tot": 50.0,
+    "wp": 90,
+    "ph": 31.7,
+    "pa": 18.3,
+    "bsp": -14.0,
+    "btot": 48.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -14.0,
+    "ou": 48.5,
+    "ph": 31.7,
+    "pa": 18.3
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873093": {
+   "id": "401873093",
+   "frozen": false,
+   "a": "NE",
+   "h": "LAC",
+   "kickoff": "2026-11-29T21:05Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 2.5,
+    "ou": 35.5,
+    "det": "NE -2.5"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 2.5,
+    "ou": 35.5,
+    "det": "NE -2.5"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -2.0,
+    "tot": 46.0,
+    "wp": 56,
+    "ph": 23.9,
+    "pa": 21.9,
+    "bsp": 2.0,
+    "btot": 37.0
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 2.5,
+    "ou": 35.5,
+    "ph": 23.9,
+    "pa": 21.9
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873091": {
+   "id": "401873091",
+   "frozen": false,
+   "a": "SEA",
+   "h": "SF",
+   "kickoff": "2026-11-29T21:25Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -3.0,
+    "ou": 43.5,
+    "det": "SF -3"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -3.0,
+    "ou": 43.5,
+    "det": "SF -3"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -6.5,
+    "tot": 46.0,
+    "wp": 72,
+    "ph": 26.1,
+    "pa": 19.7,
+    "bsp": -3.5,
+    "btot": 44.0
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -3.0,
+    "ou": 43.5,
+    "ph": 26.1,
+    "pa": 19.7
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873092": {
+   "id": "401873092",
+   "frozen": false,
+   "a": "WSH",
+   "h": "ARI",
+   "kickoff": "2026-11-29T21:25Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 6.5,
+    "ou": 41.5,
+    "det": "WSH -6.5"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 6.5,
+    "ou": 41.5,
+    "det": "WSH -6.5"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": 8.0,
+    "tot": 46.5,
+    "wp": 20,
+    "ph": 19.3,
+    "pa": 27.2,
+    "bsp": 6.5,
+    "btot": 42.0
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": 6.5,
+    "ou": 41.5,
+    "ph": 19.3,
+    "pa": 27.2
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873086": {
+   "id": "401873086",
+   "frozen": false,
+   "a": "LV",
+   "h": "CLE",
+   "kickoff": "2026-11-30T01:20Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -4.5,
+    "ou": 39.5,
+    "det": "CLE -4.5"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -4.5,
+    "ou": 39.5,
+    "det": "CLE -4.5"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -6.5,
+    "tot": 46.0,
+    "wp": 73,
+    "ph": 26.3,
+    "pa": 19.7,
+    "bsp": -5.0,
+    "btot": 40.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -4.5,
+    "ou": 39.5,
+    "ph": 26.3,
+    "pa": 19.7
+   },
+   "season": 2026,
+   "week": 12
+  },
+  "401873094": {
+   "id": "401873094",
+   "frozen": false,
+   "a": "CAR",
+   "h": "TB",
+   "kickoff": "2026-12-01T01:15Z",
+   "last": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -3.0,
+    "ou": 43.5,
+    "det": "TB -3"
+   },
+   "first": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -3.0,
+    "ou": 43.5,
+    "det": "TB -3"
+   },
+   "call": {
+    "at": "2026-11-27T18:51:57Z",
+    "v": {
+     "pregame": 1,
+     "live": 1,
+     "players": 3
+    },
+    "sp": -3.5,
+    "tot": 45.0,
+    "wp": 62,
+    "ph": 24.4,
+    "pa": 20.8,
+    "bsp": -3.0,
+    "btot": 43.5
+   },
+   "source": "refresh",
+   "entry": {
+    "at": "2026-11-27T18:51:57Z",
+    "spread": -3.0,
+    "ou": 43.5,
+    "ph": 24.4,
+    "pa": 20.8
+   },
+   "season": 2026,
+   "week": 12
   }
  },
  "note": "Each call is the last GridIron prediction recorded before kickoff; the first line is the first one GridIron saw, not necessarily the opening line; the entry is GridIron's first call made beside a line, kept for good. Closing lines and scores come from nflverse."
