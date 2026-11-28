@@ -1,6 +1,6 @@
 {
- "asof": "2026-11-27T18:52:06Z",
- "n": 2038,
+ "asof": "2026-11-28T17:29:16Z",
+ "n": 2039,
  "seasons": [
   2019,
   2026
@@ -21,7 +21,7 @@
   "bootstrap": 2000,
   "correction": "Holm"
  },
- "sd": 13.13,
+ "sd": 13.14,
  "candidates": [
   {
    "id": "early",
@@ -32,7 +32,7 @@
    "rel": "The learning loop tunes these trust constants over whole seasons, where they barely matter.",
    "gain": -0.006,
    "gain_touched": -0.031,
-   "n_test": 1526,
+   "n_test": 1527,
    "n_touched": 288,
    "by_season": {
     "2021": -0.003,
@@ -60,21 +60,21 @@
    "rel": "Only the quarterback is in the model.",
    "gain": 0.014,
    "gain_touched": 0.015,
-   "n_test": 1526,
-   "n_touched": 1470,
+   "n_test": 1527,
+   "n_touched": 1471,
    "by_season": {
     "2021": 0.003,
     "2022": -0.013,
     "2023": 0.017,
     "2024": 0.056,
     "2025": 0.039,
-    "2026": -0.039
+    "2026": -0.037
    },
    "pos": 4,
-   "p": 0.1484,
+   "p": 0.1459,
    "beta": 0.617,
    "market": 0.307,
-   "n_flag": 1943,
+   "n_flag": 1944,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -86,23 +86,23 @@
    "why": "Ratings carry last season forward; a new staff can change a team faster than the carryover allows.",
    "form": "shift",
    "rel": "Not in the model.",
-   "gain": 0.014,
-   "gain_touched": 0.038,
-   "n_test": 1526,
-   "n_touched": 580,
+   "gain": 0.013,
+   "gain_touched": 0.035,
+   "n_test": 1527,
+   "n_touched": 581,
    "by_season": {
     "2021": 0.122,
     "2022": 0.042,
     "2023": -0.026,
     "2024": -0.02,
     "2025": -0.034,
-    "2026": -0.005
+    "2026": -0.015
    },
    "pos": 2,
-   "p": 0.3223,
+   "p": 0.3368,
    "beta": 1.775,
    "market": 0.853,
-   "n_flag": 771,
+   "n_flag": 772,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -116,7 +116,7 @@
    "rel": "Flagged on the page, deliberately left out of the model after week-1 tests found no direction.",
    "gain": -0.002,
    "gain_touched": -0.025,
-   "n_test": 1526,
+   "n_test": 1527,
    "n_touched": 140,
    "by_season": {
     "2021": -0.005,
@@ -127,7 +127,7 @@
     "2026": 0.0
    },
    "pos": 1,
-   "p": 0.6987,
+   "p": 0.6992,
    "beta": -0.694,
    "market": 0.965,
    "n_flag": 187,
@@ -142,23 +142,23 @@
    "why": "Little time to prepare or recover may make games sloppier and closer than either team's ratings suggest.",
    "form": "scale",
    "rel": "The loop's rest factor covers a rest gap between the teams; a short week is almost never one -- of 1,920 games since 2019, both sides shared it in 123 and only one side had it in 3.",
-   "gain": -0.006,
-   "gain_touched": -0.078,
-   "n_test": 1526,
-   "n_touched": 104,
+   "gain": -0.005,
+   "gain_touched": -0.066,
+   "n_test": 1527,
+   "n_touched": 105,
    "by_season": {
     "2021": 0.003,
     "2022": 0.001,
     "2023": -0.018,
     "2024": -0.008,
     "2025": -0.011,
-    "2026": 0.004
+    "2026": 0.011
    },
    "pos": 3,
-   "p": 0.8921,
+   "p": 0.8346,
    "beta": -0.267,
    "market": 0.093,
-   "n_flag": 133,
+   "n_flag": 134,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -172,7 +172,7 @@
    "rel": "Not in the model.",
    "gain": 0.004,
    "gain_touched": 0.019,
-   "n_test": 1526,
+   "n_test": 1527,
    "n_touched": 94,
    "by_season": {
     "2021": 0.022,
@@ -180,10 +180,10 @@
     "2023": -0.007,
     "2024": 0.013,
     "2025": 0.004,
-    "2026": -0.023
+    "2026": -0.022
    },
    "pos": 4,
-   "p": 0.3028,
+   "p": 0.3008,
    "beta": -1.143,
    "market": 0.084,
    "n_flag": 139,
@@ -200,7 +200,7 @@
    "rel": "The model uses one flat home edge.",
    "gain": -0.009,
    "gain_touched": -0.013,
-   "n_test": 1526,
+   "n_test": 1527,
    "n_touched": 319,
    "by_season": {
     "2021": 0.005,
@@ -211,7 +211,7 @@
     "2026": -0.013
    },
    "pos": 2,
-   "p": 0.8946,
+   "p": 0.8936,
    "beta": -0.233,
    "market": 0.208,
    "n_flag": 418,
@@ -228,7 +228,7 @@
    "rel": "Shown on the page, not in the model.",
    "gain": -0.032,
    "gain_touched": -0.087,
-   "n_test": 1526,
+   "n_test": 1527,
    "n_touched": 534,
    "by_season": {
     "2021": 0.054,
@@ -254,23 +254,23 @@
    "why": "Box-score ratings see totals; play-by-play sees every down, so a team that moves the ball steadily but lost on a few big plays is rated on how it played, not on the scoreboard. It is what sharper models are built on.",
    "form": "shift",
    "rel": "GridIron's ratings use weekly team box scores, team EPA included; play-by-play is not in the model.",
-   "gain": -0.023,
-   "gain_touched": -0.023,
-   "n_test": 1526,
-   "n_touched": 1526,
+   "gain": -0.024,
+   "gain_touched": -0.024,
+   "n_test": 1527,
+   "n_touched": 1527,
    "by_season": {
     "2021": 0.18,
     "2022": -0.036,
     "2023": -0.132,
     "2024": -0.053,
     "2025": -0.048,
-    "2026": -0.069
+    "2026": -0.074
    },
    "pos": 1,
-   "p": 0.6737,
+   "p": 0.6792,
    "beta": 23.367,
    "market": 16.686,
-   "n_flag": 2038,
+   "n_flag": 2039,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -284,21 +284,21 @@
    "rel": "Only the flat backup-quarterback term is in the model.",
    "gain": 0.002,
    "gain_touched": 0.002,
-   "n_test": 1526,
-   "n_touched": 1326,
+   "n_test": 1527,
+   "n_touched": 1327,
    "by_season": {
     "2021": -0.006,
     "2022": -0.014,
     "2023": 0.0,
     "2024": 0.009,
     "2025": 0.028,
-    "2026": -0.009
+    "2026": -0.013
    },
    "pos": 2,
-   "p": 0.3873,
+   "p": 0.4078,
    "beta": 11.579,
    "market": 9.086,
-   "n_flag": 1767,
+   "n_flag": 1768,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -312,7 +312,7 @@
    "rel": "The ratings shrink turnovers hard already; this checks whether they shrink them enough.",
    "gain": -0.01,
    "gain_touched": -0.012,
-   "n_test": 1526,
+   "n_test": 1527,
    "n_touched": 1276,
    "by_season": {
     "2021": -0.038,
@@ -1396,6 +1396,12 @@
    "pbp": -0.02,
    "qb_value": 0.0,
    "to_luck": -0.33
+  },
+  "2026_12_DEN_PIT": {
+   "starters_out": 0.35,
+   "new_coach": -1.0,
+   "pbp": -0.04,
+   "qb_value": -0.05
   }
  },
  "counts": {
