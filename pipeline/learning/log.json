@@ -37390,5 +37390,4867 @@
   "date": "2026-11-27",
   "tested": 33,
   "games": 2034
+ },
+ {
+  "id": "R2026-12",
+  "cutoff": [
+   2026,
+   12
+  ],
+  "models": {
+   "pregame": {
+    "games": 2050,
+    "champion": 1,
+    "rollback": null,
+    "tested": 15,
+    "champion_after": 1,
+    "seconds": 2.1
+   },
+   "live": {
+    "games": 2050,
+    "champion": 1,
+    "rollback": null,
+    "tested": 8,
+    "champion_after": 1,
+    "seconds": 7.4
+   },
+   "players": {
+    "games": 30106,
+    "champion": 3,
+    "rollback": {
+     "version": 3,
+     "previous": 2,
+     "games": 2169,
+     "new": 4.609,
+     "old": 4.6108,
+     "p": 0.92004,
+     "status": "kept"
+    },
+    "tested": 10,
+    "champion_after": 3,
+    "seconds": 8.6
+   }
+  },
+  "results": [
+   {
+    "model": "pregame",
+    "category": "ratings_mix",
+    "name": "Rating ingredients",
+    "what": "how the team ratings weigh yards, efficiency (EPA) and points scored",
+    "metric": "margin_total",
+    "from_params": {
+     "wB": 0.3,
+     "wE": 0.1,
+     "wS": 0.6
+    },
+    "best_params": {
+     "wB": 0.05,
+     "wE": 0.3,
+     "wS": 0.65
+    },
+    "variant": "full",
+    "title": "Rating ingredients yards 30% / EPA 10% / points 60% → yards 5% / EPA 30% / points 65%",
+    "to_params": {
+     "wB": 0.05,
+     "wE": 0.3,
+     "wS": 0.65
+    },
+    "steps": 2.5,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "base": 10.3243,
+    "cand": 10.3143,
+    "delta": 0.01,
+    "se": 0.01637,
+    "p": 0.27043,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.5058,
+      "cand": 10.5324
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.9037,
+      "cand": 9.887
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.4596,
+      "cand": 10.4392
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 10.4823,
+      "cand": 10.4427
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.153506402679582
+     ],
+     "total": [
+      10.480945741613382,
+      10.475154896532397
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6380102026012185
+     ],
+     "ats": [
+      48.91640866873065,
+      48.710010319917444
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.253855625031182
+     ]
+    },
+    "tuned_spread": 0.5,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "average of margin and total error 10.324 → 10.314"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 3 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower average of margin and total error on 995 games it never saw: 10.324 → 10.314",
+      "pts": 0.61
+     },
+     {
+      "text": "Also improves margin error (10.168 → 10.154)",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 2.5 steps",
+      "pts": 1.25
+     },
+     {
+      "text": "Worse in 1 season",
+      "pts": 0.5
+     }
+    ],
+    "net": -0.64,
+    "status": "watching",
+    "size": "big",
+    "summary": "Rating ingredients yards 30% / EPA 10% / points 60% → yards 5% / EPA 30% / points 65%: average of margin and total error 10.324 → 10.314; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 3 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "ratings_mix",
+    "name": "Rating ingredients",
+    "what": "how the team ratings weigh yards, efficiency (EPA) and points scored",
+    "metric": "margin_total",
+    "from_params": {
+     "wB": 0.3,
+     "wE": 0.1,
+     "wS": 0.6
+    },
+    "best_params": {
+     "wB": 0.05,
+     "wE": 0.3,
+     "wS": 0.65
+    },
+    "variant": "step",
+    "title": "Rating ingredients yards 30% / EPA 10% / points 60% → yards 20% / EPA 18% / points 62%",
+    "to_params": {
+     "wB": 0.2,
+     "wE": 0.18,
+     "wS": 0.62
+    },
+    "steps": 1.0,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "base": 10.3243,
+    "cand": 10.3109,
+    "delta": 0.0135,
+    "se": 0.00863,
+    "p": 0.05949,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.5058,
+      "cand": 10.5108
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.9037,
+      "cand": 9.8858
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.4596,
+      "cand": 10.4415
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 10.4823,
+      "cand": 10.4546
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.153000063252328
+     ],
+     "total": [
+      10.480945741613382,
+      10.468753637983154
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6375927688465602
+     ],
+     "ats": [
+      48.91640866873065,
+      49.32920536635707
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.259368358427624
+     ]
+    },
+    "tuned_spread": 0.5,
+    "p_adj": 0.75236,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "average of margin and total error 10.324 → 10.311"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "24.8% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 3 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower average of margin and total error on 995 games it never saw: 10.324 → 10.311",
+      "pts": 1.56
+     },
+     {
+      "text": "Also improves margin error (10.168 → 10.153)",
+      "pts": 0.5
+     },
+     {
+      "text": "Also improves total error (10.481 → 10.469)",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     },
+     {
+      "text": "Worse in 1 season",
+      "pts": 0.5
+     }
+    ],
+    "net": 1.56,
+    "status": "watching",
+    "size": "small",
+    "summary": "Rating ingredients yards 30% / EPA 10% / points 60% → yards 20% / EPA 18% / points 62%: average of margin and total error 10.324 → 10.311; 24.8% confidence after correcting for 15 ideas tested (need 95%); better in 3 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "memory",
+    "name": "Memory",
+    "what": "how fast older games fade from the ratings",
+    "metric": "margin_total",
+    "from_params": {
+     "decay": 0.9
+    },
+    "best_params": {
+     "decay": 0.93
+    },
+    "variant": "full",
+    "title": "Memory 0.9 → 0.93",
+    "to_params": {
+     "decay": 0.93
+    },
+    "steps": 1.0,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "base": 10.3243,
+    "cand": 10.3275,
+    "delta": -0.0032,
+    "se": 0.0056,
+    "p": 0.69608,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.5058,
+      "cand": 10.5068
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.9037,
+      "cand": 9.9127
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.4596,
+      "cand": 10.4531
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 10.4823,
+      "cand": 10.4947
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.164332152153882
+     ],
+     "total": [
+      10.480945741613382,
+      10.490703185963415
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6382306000238033
+     ],
+     "ats": [
+      48.91640866873065,
+      49.742002063983485
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.260111432930967
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "average of margin and total error 10.324 → 10.328"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 1 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Slightly worse total error (10.481 → 10.491)",
+      "pts": 0.5
+     },
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     },
+     {
+      "text": "Worse in 3 seasons",
+      "pts": 1.5
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -3.0,
+    "status": "rejected",
+    "size": "small",
+    "summary": "Memory 0.9 → 0.93: average of margin and total error 10.324 → 10.328; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 1 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "trust",
+    "name": "Sample trust",
+    "what": "how many games a team needs before its own numbers outweigh the league average",
+    "metric": "margin_total",
+    "from_params": {
+     "kY": 8,
+     "kP": 6,
+     "kT": 40,
+     "kO": 4,
+     "kE": 320,
+     "kS": 10
+    },
+    "best_params": {
+     "kY": 10.0,
+     "kP": 7.5,
+     "kT": 50.0,
+     "kO": 5.0,
+     "kE": 400.0,
+     "kS": 12.5
+    },
+    "variant": "full",
+    "title": "Sample trust ×1.00 of launch values → ×1.25 of launch values",
+    "to_params": {
+     "kY": 10.0,
+     "kP": 7.5,
+     "kT": 50.0,
+     "kO": 5.0,
+     "kE": 400.0,
+     "kS": 12.5
+    },
+    "steps": 1.0,
+    "onoff": true,
+    "turns": "on",
+    "n": 995,
+    "base": 10.3243,
+    "cand": 10.3277,
+    "delta": -0.0033,
+    "se": 0.00655,
+    "p": 0.69133,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.5058,
+      "cand": 10.5058
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.9037,
+      "cand": 9.9133
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.4596,
+      "cand": 10.4547
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 10.4823,
+      "cand": 10.4937
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.183427046657526
+     ],
+     "total": [
+      10.480945741613382,
+      10.471952216395255
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6390466838062993
+     ],
+     "ats": [
+      48.91640866873065,
+      48.710010319917444
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.32371449791472
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "average of margin and total error 10.324 → 10.328"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 1 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Slightly worse margin error (10.168 → 10.183)",
+      "pts": 0.5
+     },
+     {
+      "text": "Slightly worse win-probability log loss (0.6380 → 0.6390)",
+      "pts": 0.5
+     },
+     {
+      "text": "Adds a factor the model did not use before",
+      "pts": 1.0
+     },
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     },
+     {
+      "text": "Worse in 3 seasons",
+      "pts": 1.5
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -4.5,
+    "status": "rejected",
+    "size": "big",
+    "summary": "Sample trust ×1.00 of launch values → ×1.25 of launch values: average of margin and total error 10.324 → 10.328; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 1 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "carryover",
+    "name": "Season carryover",
+    "what": "how much of last season a team carries into the new one",
+    "metric": "margin_total",
+    "from_params": {
+     "cY": 0.45,
+     "cP": 0.35,
+     "cT": 0.35,
+     "cO": 0.2,
+     "cE": 0.6,
+     "cS": 0.55
+    },
+    "best_params": {
+     "cY": 0.54,
+     "cP": 0.42,
+     "cT": 0.42,
+     "cO": 0.24,
+     "cE": 0.72,
+     "cS": 0.66
+    },
+    "variant": "full",
+    "title": "Season carryover ×1.00 of launch values → ×1.20 of launch values",
+    "to_params": {
+     "cY": 0.54,
+     "cP": 0.42,
+     "cT": 0.42,
+     "cO": 0.24,
+     "cE": 0.72,
+     "cS": 0.66
+    },
+    "steps": 1.0,
+    "onoff": true,
+    "turns": "on",
+    "n": 995,
+    "base": 10.3243,
+    "cand": 10.3178,
+    "delta": 0.0065,
+    "se": 0.01228,
+    "p": 0.29518,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.5058,
+      "cand": 10.5049
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.9037,
+      "cand": 9.902
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.4596,
+      "cand": 10.4552
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 10.4823,
+      "cand": 10.4565
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.163808845850198
+     ],
+     "total": [
+      10.480945741613382,
+      10.471782962808224
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6385181710069722
+     ],
+     "ats": [
+      48.91640866873065,
+      49.22600619195047
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.2652847822114537
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "average of margin and total error 10.324 → 10.318"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 4 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower average of margin and total error on 995 games it never saw: 10.324 → 10.318",
+      "pts": 0.53
+     },
+     {
+      "text": "Better in 4 seasons, more than the 3 required",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Slightly worse win-probability log loss (0.6380 → 0.6385)",
+      "pts": 0.5
+     },
+     {
+      "text": "Adds a factor the model did not use before",
+      "pts": 1.0
+     },
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -1.47,
+    "status": "watching",
+    "size": "big",
+    "summary": "Season carryover ×1.00 of launch values → ×1.20 of launch values: average of margin and total error 10.324 → 10.318; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "home_edge",
+    "name": "Home field",
+    "what": "points added for playing at home (none at neutral sites)",
+    "metric": "margin",
+    "from_params": {
+     "hfa": 1.2
+    },
+    "best_params": {
+     "hfa": 1.3
+    },
+    "variant": "full",
+    "title": "Home field 1.2 → 1.3",
+    "to_params": {
+     "hfa": 1.3
+    },
+    "steps": 0.25,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "base": 10.1677,
+    "cand": 10.1728,
+    "delta": -0.0051,
+    "se": 0.00484,
+    "p": 0.86078,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.5627,
+      "cand": 10.57
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.9311,
+      "cand": 9.9367
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.3076,
+      "cand": 10.3057
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 9.7147,
+      "cand": 9.7262
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.172843066228522
+     ],
+     "total": [
+      10.480945741613382,
+      10.480945741613382
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6382740846640591
+     ],
+     "ats": [
+      48.91640866873065,
+      48.297213622291025
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.2822859503669077
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "margin error 10.168 → 10.173"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 1 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Moves the weight 0.2 steps",
+      "pts": 0.12
+     },
+     {
+      "text": "Worse in 3 seasons",
+      "pts": 1.5
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -2.12,
+    "status": "rejected",
+    "size": "small",
+    "summary": "Home field 1.2 → 1.3: margin error 10.168 → 10.173; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 1 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "backup_qb",
+    "name": "Backup quarterback",
+    "what": "points of margin a team loses when its usual starter is out",
+    "metric": "margin",
+    "from_params": {
+     "qb": 3.9
+    },
+    "best_params": {
+     "qb": 2.5
+    },
+    "variant": "full",
+    "title": "Backup quarterback 3.9 → 2.5",
+    "to_params": {
+     "qb": 2.5
+    },
+    "steps": 1.4,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "base": 10.1677,
+    "cand": 10.1437,
+    "delta": 0.024,
+    "se": 0.02381,
+    "p": 0.15371,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.5627,
+      "cand": 10.4956
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.9311,
+      "cand": 9.9717
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.3076,
+      "cand": 10.2453
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 9.7147,
+      "cand": 9.7161
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.143722531411893
+     ],
+     "total": [
+      10.480945741613382,
+      10.480945741613382
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6346861967558698
+     ],
+     "ats": [
+      48.91640866873065,
+      48.40041279669763
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.1860672446348914
+     ]
+    },
+    "tuned_spread": 0.25,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "margin error 10.168 → 10.144"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 2 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower margin error on 995 games it never saw: 10.168 → 10.144",
+      "pts": 1.01
+     },
+     {
+      "text": "Also improves win-probability log loss (0.6380 → 0.6347)",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 1.4 steps",
+      "pts": 0.7
+     },
+     {
+      "text": "Worse in 2 seasons",
+      "pts": 1.0
+     }
+    ],
+    "net": -0.19,
+    "status": "watching",
+    "size": "big",
+    "summary": "Backup quarterback 3.9 → 2.5: margin error 10.168 → 10.144; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 2 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "backup_qb",
+    "name": "Backup quarterback",
+    "what": "points of margin a team loses when its usual starter is out",
+    "metric": "margin",
+    "from_params": {
+     "qb": 3.9
+    },
+    "best_params": {
+     "qb": 2.5
+    },
+    "variant": "step",
+    "title": "Backup quarterback 3.9 → 2.9",
+    "to_params": {
+     "qb": 2.9
+    },
+    "steps": 1.0,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "base": 10.1677,
+    "cand": 10.1426,
+    "delta": 0.0251,
+    "se": 0.01564,
+    "p": 0.05374,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.5627,
+      "cand": 10.5097
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.9311,
+      "cand": 9.9481
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.3076,
+      "cand": 10.2516
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 9.7147,
+      "cand": 9.7147
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.142594534393
+     ],
+     "total": [
+      10.480945741613382,
+      10.480945741613382
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6353358091670399
+     ],
+     "ats": [
+      48.91640866873065,
+      49.22600619195047
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.203105512451366
+     ]
+    },
+    "tuned_spread": 0.25,
+    "p_adj": 0.75236,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "margin error 10.168 → 10.143"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "24.8% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 2 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower margin error on 995 games it never saw: 10.168 → 10.143",
+      "pts": 1.6
+     },
+     {
+      "text": "Also improves win-probability log loss (0.6380 → 0.6353)",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     },
+     {
+      "text": "Worse in 2 seasons",
+      "pts": 1.0
+     }
+    ],
+    "net": 0.6,
+    "status": "watching",
+    "size": "small",
+    "summary": "Backup quarterback 3.9 → 2.9: margin error 10.168 → 10.143; 24.8% confidence after correcting for 15 ideas tested (need 95%); better in 2 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "wp_cal",
+    "name": "Win-probability calibration",
+    "what": "how a projected margin turns into a win probability",
+    "metric": "logloss",
+    "from_params": {
+     "wp_a": -0.5607864974415988,
+     "wp_b": 1.2945221678285592,
+     "wp_sd": 13.150882601642925
+    },
+    "best_params": {
+     "wp_a": 0.3026,
+     "wp_b": 1.0862,
+     "wp_sd": 13.058
+    },
+    "variant": "full",
+    "title": "Win-probability calibration a -0.56, b 1.295, sd 13.15 → a 0.30, b 1.086, sd 13.06",
+    "to_params": {
+     "wp_a": 0.3026,
+     "wp_b": 1.0862,
+     "wp_sd": 13.058
+    },
+    "steps": 2.88,
+    "onoff": false,
+    "turns": null,
+    "n": 993,
+    "base": 0.638,
+    "cand": 0.6365,
+    "delta": 0.0015,
+    "se": 0.00229,
+    "p": 0.25569,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 0.669,
+      "cand": 0.6607
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 0.6105,
+      "cand": 0.6134
+     },
+     {
+      "season": 2025,
+      "n": 271,
+      "base": 0.639,
+      "cand": 0.6364
+     },
+     {
+      "season": 2026,
+      "n": 178,
+      "base": 0.6311,
+      "cand": 0.6349
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.167738746461357
+     ],
+     "total": [
+      10.480945741613382,
+      10.480945741613382
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6364899675418739
+     ],
+     "ats": [
+      48.91640866873065,
+      48.91640866873065
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.2904807356467596
+     ]
+    },
+    "tuned_spread": 0.28,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "993 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "win-probability log loss 0.6380 → 0.6365"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 2 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower win-probability log loss on 993 games it never saw: 0.6380 → 0.6365",
+      "pts": 0.66
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 2.9 steps",
+      "pts": 1.44
+     },
+     {
+      "text": "Worse in 2 seasons",
+      "pts": 1.0
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -2.28,
+    "status": "watching",
+    "size": "big",
+    "summary": "Win-probability calibration a -0.56, b 1.295, sd 13.15 → a 0.30, b 1.086, sd 13.06: win-probability log loss 0.6380 → 0.6365; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 2 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "wp_cal",
+    "name": "Win-probability calibration",
+    "what": "how a projected margin turns into a win probability",
+    "metric": "logloss",
+    "from_params": {
+     "wp_a": -0.5607864974415988,
+     "wp_b": 1.2945221678285592,
+     "wp_sd": 13.150882601642925
+    },
+    "best_params": {
+     "wp_a": 0.3026,
+     "wp_b": 1.0862,
+     "wp_sd": 13.058
+    },
+    "variant": "step",
+    "title": "Win-probability calibration a -0.56, b 1.295, sd 13.15 → a -0.26, b 1.222, sd 13.12",
+    "to_params": {
+     "wp_a": -0.2608,
+     "wp_b": 1.2222,
+     "wp_sd": 13.1186
+    },
+    "steps": 1.0,
+    "onoff": false,
+    "turns": null,
+    "n": 993,
+    "base": 0.638,
+    "cand": 0.6365,
+    "delta": 0.0015,
+    "se": 0.00095,
+    "p": 0.05499,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 0.669,
+      "cand": 0.6643
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 0.6105,
+      "cand": 0.6108
+     },
+     {
+      "season": 2025,
+      "n": 271,
+      "base": 0.639,
+      "cand": 0.6375
+     },
+     {
+      "season": 2026,
+      "n": 178,
+      "base": 0.6311,
+      "cand": 0.6318
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.167738746461357
+     ],
+     "total": [
+      10.480945741613382,
+      10.480945741613382
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6365040833189941
+     ],
+     "ats": [
+      48.91640866873065,
+      48.91640866873065
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.2904807356467596
+     ]
+    },
+    "tuned_spread": 0.28,
+    "p_adj": 0.75236,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "993 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "win-probability log loss 0.6380 → 0.6365"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "24.8% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 2 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower win-probability log loss on 993 games it never saw: 0.6380 → 0.6365",
+      "pts": 1.58
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     },
+     {
+      "text": "Worse in 2 seasons",
+      "pts": 1.0
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -0.42,
+    "status": "watching",
+    "size": "small",
+    "summary": "Win-probability calibration a -0.56, b 1.295, sd 13.15 → a -0.26, b 1.222, sd 13.12: win-probability log loss 0.6380 → 0.6365; 24.8% confidence after correcting for 15 ideas tested (need 95%); better in 2 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "blend",
+    "name": "Blend with Vegas",
+    "what": "how much of GridIron's own number goes into the blended line",
+    "metric": "blend",
+    "from_params": {
+     "blend": 0.15
+    },
+    "best_params": {
+     "blend": 0.0
+    },
+    "variant": "full",
+    "title": "Blend with Vegas 15% GridIron → 0% GridIron",
+    "to_params": {
+     "blend": 0.0
+    },
+    "steps": 3.0,
+    "onoff": true,
+    "turns": "off",
+    "n": 995,
+    "base": 9.9465,
+    "cand": 9.9236,
+    "delta": 0.0229,
+    "se": 0.00918,
+    "p": 0.0055,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.1024,
+      "cand": 10.0699
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.6636,
+      "cand": 9.67
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.0782,
+      "cand": 10.0579
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 9.9396,
+      "cand": 9.8827
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.167738746461357
+     ],
+     "total": [
+      10.480945741613382,
+      10.480945741613382
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6380108484728882
+     ],
+     "ats": [
+      48.91640866873065,
+      48.91640866873065
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.2904807356467596
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 0.0825,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "blended-line error 9.947 → 9.924"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "91.8% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 3 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower blended-line error on 995 games it never saw: 9.947 → 9.924",
+      "pts": 2.49
+     },
+     {
+      "text": "Simpler: removes a factor",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 3.0 steps",
+      "pts": 1.5
+     },
+     {
+      "text": "Worse in 1 season",
+      "pts": 0.5
+     }
+    ],
+    "net": 0.99,
+    "status": "watching",
+    "size": "big",
+    "summary": "Blend with Vegas 15% GridIron → 0% GridIron: blended-line error 9.947 → 9.924; 91.8% confidence after correcting for 15 ideas tested (need 95%); better in 3 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "venue",
+    "name": "Venue edge",
+    "what": "extra home edge for venues that have measured tougher or softer than average",
+    "metric": "margin",
+    "from_params": {
+     "venue": 0.0
+    },
+    "best_params": {
+     "venue": 0.24
+    },
+    "variant": "full",
+    "title": "Venue edge 0 → 0.24",
+    "to_params": {
+     "venue": 0.24
+    },
+    "steps": 1.6,
+    "onoff": true,
+    "turns": "on",
+    "n": 995,
+    "base": 10.1677,
+    "cand": 10.153,
+    "delta": 0.0147,
+    "se": 0.01128,
+    "p": 0.09298,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.5627,
+      "cand": 10.5379
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.9311,
+      "cand": 9.9479
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.3076,
+      "cand": 10.3112
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 9.7147,
+      "cand": 9.6396
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.153023534257697
+     ],
+     "total": [
+      10.480945741613382,
+      10.480945741613382
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6367732119805136
+     ],
+     "ats": [
+      48.91640866873065,
+      49.122807017543856
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.319784170265297
+     ]
+    },
+    "tuned_spread": 0.27,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "margin error 10.168 → 10.153"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 2 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower margin error on 995 games it never saw: 10.168 → 10.153",
+      "pts": 1.3
+     },
+     {
+      "text": "Also improves win-probability log loss (0.6380 → 0.6368)",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Adds a factor the model did not use before",
+      "pts": 1.0
+     },
+     {
+      "text": "Moves the weight 1.6 steps",
+      "pts": 0.8
+     },
+     {
+      "text": "Worse in 2 seasons",
+      "pts": 1.0
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -1.5,
+    "status": "watching",
+    "size": "big",
+    "summary": "Venue edge 0 → 0.24: margin error 10.168 → 10.153; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 2 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "rest",
+    "name": "Rest days",
+    "what": "points per extra day of rest over the opponent",
+    "metric": "margin",
+    "from_params": {
+     "rest": 0.0
+    },
+    "best_params": {
+     "rest": 0.06
+    },
+    "variant": "full",
+    "title": "Rest days 0 → 0.06",
+    "to_params": {
+     "rest": 0.06
+    },
+    "steps": 0.6,
+    "onoff": true,
+    "turns": "on",
+    "n": 995,
+    "base": 10.1677,
+    "cand": 10.1676,
+    "delta": 0.0001,
+    "se": 0.005,
+    "p": 0.47538,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.5627,
+      "cand": 10.5716
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.9311,
+      "cand": 9.932
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.3076,
+      "cand": 10.305
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 9.7147,
+      "cand": 9.7031
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.167613629616785
+     ],
+     "total": [
+      10.480945741613382,
+      10.480945741613382
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6380234532889638
+     ],
+     "ats": [
+      48.91640866873065,
+      48.710010319917444
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.2868362643985582
+     ]
+    },
+    "tuned_spread": 0.6,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "margin error 10.168 → 10.168"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 2 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower margin error on 995 games it never saw: 10.168 → 10.168",
+      "pts": 0.02
+     }
+    ],
+    "cons": [
+     {
+      "text": "Adds a factor the model did not use before",
+      "pts": 1.0
+     },
+     {
+      "text": "Moves the weight 0.6 steps",
+      "pts": 0.3
+     },
+     {
+      "text": "Worse in 2 seasons",
+      "pts": 1.0
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -2.78,
+    "status": "watching",
+    "size": "big",
+    "summary": "Rest days 0 → 0.06: margin error 10.168 → 10.168; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 2 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "weather_total",
+    "name": "Weather on the total",
+    "what": "points added to or taken off the game total for a roof, sustained wind and cold",
+    "metric": "total",
+    "from_params": {
+     "wx_dome": 0.0,
+     "wx_wind": 0.0,
+     "wx_cold": 0.0
+    },
+    "best_params": {
+     "wx_dome": 2.4418,
+     "wx_wind": -0.3085,
+     "wx_cold": -0.9155
+    },
+    "variant": "full",
+    "title": "Weather on the total roof +0.00, wind +0.000/mph, cold +0.00/10°F → roof +2.44, wind -0.308/mph, cold -0.92/10°F",
+    "to_params": {
+     "wx_dome": 2.4418,
+     "wx_wind": -0.3085,
+     "wx_cold": -0.9155
+    },
+    "steps": 3.26,
+    "onoff": true,
+    "turns": "on",
+    "n": 995,
+    "base": 10.4809,
+    "cand": 10.5029,
+    "delta": -0.0219,
+    "se": 0.05367,
+    "p": 0.66558,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.4489,
+      "cand": 10.5306
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.8763,
+      "cand": 9.9722
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.6116,
+      "cand": 10.5688
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 11.2499,
+      "cand": 11.1669
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.167738746461357
+     ],
+     "total": [
+      10.480945741613382,
+      10.502870573704074
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6380108484728884
+     ],
+     "ats": [
+      48.91640866873065,
+      48.91640866873065
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.2904807356467596
+     ]
+    },
+    "tuned_spread": 0.16,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "total error 10.481 → 10.503"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 2 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Adds a factor the model did not use before",
+      "pts": 1.0
+     },
+     {
+      "text": "Moves the weight 3.3 steps",
+      "pts": 1.63
+     },
+     {
+      "text": "Worse in 2 seasons",
+      "pts": 1.0
+     }
+    ],
+    "net": -3.63,
+    "status": "rejected",
+    "size": "big",
+    "summary": "Weather on the total roof +0.00, wind +0.000/mph, cold +0.00/10°F → roof +2.44, wind -0.308/mph, cold -0.92/10°F: total error 10.481 → 10.503; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 2 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "pregame",
+    "category": "referee",
+    "name": "Referee crew",
+    "what": "points added to the total for a referee whose recent games have run over or under the line",
+    "metric": "total",
+    "from_params": {
+     "ref": 0.0
+    },
+    "best_params": {
+     "ref": -0.32
+    },
+    "variant": "full",
+    "title": "Referee crew 0 → -0.32",
+    "to_params": {
+     "ref": -0.32
+    },
+    "steps": 2.13,
+    "onoff": true,
+    "turns": "on",
+    "n": 995,
+    "base": 10.4809,
+    "cand": 10.468,
+    "delta": 0.013,
+    "se": 0.01629,
+    "p": 0.2017,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 10.4489,
+      "cand": 10.4364
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 9.8763,
+      "cand": 9.8825
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 10.6116,
+      "cand": 10.5714
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 11.2499,
+      "cand": 11.2484
+     }
+    ],
+    "sec": {
+     "margin": [
+      10.167738746461357,
+      10.167738746461357
+     ],
+     "total": [
+      10.480945741613382,
+      10.467964241599352
+     ],
+     "logloss": [
+      0.6380108484728882,
+      0.6380108484728882
+     ],
+     "ats": [
+      48.91640866873065,
+      48.91640866873065
+     ],
+     "gap": [
+      2.2904807356467596,
+      2.2904807356467596
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "total error 10.481 → 10.468"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 15 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 3 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower total error on 995 games it never saw: 10.481 → 10.468",
+      "pts": 0.8
+     }
+    ],
+    "cons": [
+     {
+      "text": "Adds a factor the model did not use before",
+      "pts": 1.0
+     },
+     {
+      "text": "Moves the weight 2.1 steps",
+      "pts": 1.06
+     },
+     {
+      "text": "Worse in 1 season",
+      "pts": 0.5
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -2.27,
+    "status": "watching",
+    "size": "big",
+    "summary": "Referee crew 0 → -0.32: total error 10.481 → 10.468; 0.0% confidence after correcting for 15 ideas tested (need 95%); better in 3 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "live",
+    "category": "live_ep",
+    "name": "Possession value",
+    "what": "expected points of the drive in progress, by field position, down and distance",
+    "metric": "logloss",
+    "variant": "full",
+    "title": "Possession value 1st & 10 at own 25: +1.03 pts, midfield: +2.79, opponent 20: +4.77 → 1st & 10 at own 25: +0.99 pts, midfield: +2.66, opponent 20: +4.54",
+    "from_params": {
+     "ep": {
+      "yard_bands": [
+       1,
+       11,
+       21,
+       31,
+       41,
+       51,
+       61,
+       71,
+       81,
+       91,
+       100
+      ],
+      "dist_bands": [
+       1,
+       4,
+       8,
+       13,
+       100
+      ],
+      "table": [
+       [
+        [
+         6.212,
+         5.612,
+         5.124,
+         5.676
+        ],
+        [
+         5.749,
+         5.091,
+         4.548,
+         5.278
+        ],
+        [
+         5.04,
+         4.208,
+         3.77,
+         4.577
+        ],
+        [
+         3.469,
+         2.91,
+         2.882,
+         3.195
+        ]
+       ],
+       [
+        [
+         4.752,
+         4.778,
+         4.766,
+         4.215
+        ],
+        [
+         4.848,
+         4.529,
+         4.228,
+         3.751
+        ],
+        [
+         4.277,
+         3.858,
+         3.51,
+         3.057
+        ],
+        [
+         2.961,
+         2.698,
+         2.708,
+         2.655
+        ]
+       ],
+       [
+        [
+         4.098,
+         4.075,
+         4.113,
+         3.715
+        ],
+        [
+         4.186,
+         3.883,
+         3.597,
+         3.277
+        ],
+        [
+         3.587,
+         3.258,
+         3.002,
+         2.682
+        ],
+        [
+         2.261,
+         2.055,
+         2.073,
+         2.056
+        ]
+       ],
+       [
+        [
+         3.429,
+         3.364,
+         3.443,
+         3.07
+        ],
+        [
+         3.446,
+         3.17,
+         2.883,
+         2.553
+        ],
+        [
+         2.875,
+         2.465,
+         2.15,
+         1.8
+        ],
+        [
+         1.43,
+         0.955,
+         0.863,
+         0.855
+        ]
+       ],
+       [
+        [
+         2.785,
+         3.068,
+         2.791,
+         2.541
+        ],
+        [
+         2.869,
+         2.537,
+         2.243,
+         1.944
+        ],
+        [
+         2.287,
+         1.78,
+         1.466,
+         1.07
+        ],
+        [
+         0.612,
+         0.182,
+         -0.012,
+         -0.154
+        ]
+       ],
+       [
+        [
+         2.2,
+         2.36,
+         2.208,
+         1.974
+        ],
+        [
+         2.277,
+         1.949,
+         1.662,
+         1.449
+        ],
+        [
+         1.667,
+         1.171,
+         0.899,
+         0.586
+        ],
+        [
+         0.036,
+         -0.302,
+         -0.454,
+         -0.509
+        ]
+       ],
+       [
+        [
+         1.646,
+         1.753,
+         1.656,
+         1.389
+        ],
+        [
+         1.65,
+         1.305,
+         1.123,
+         0.826
+        ],
+        [
+         1.093,
+         0.58,
+         0.381,
+         0.048
+        ],
+        [
+         -0.46,
+         -0.74,
+         -0.781,
+         -0.866
+        ]
+       ],
+       [
+        [
+         1.019,
+         1.019,
+         1.03,
+         0.654
+        ],
+        [
+         1.129,
+         0.781,
+         0.486,
+         0.096
+        ],
+        [
+         0.512,
+         0.072,
+         -0.236,
+         -0.604
+        ],
+        [
+         -1.003,
+         -1.234,
+         -1.442,
+         -1.514
+        ]
+       ],
+       [
+        [
+         0.395,
+         0.395,
+         0.425,
+         0.046
+        ],
+        [
+         0.534,
+         0.076,
+         -0.142,
+         -0.447
+        ],
+        [
+         -0.127,
+         -0.564,
+         -0.835,
+         -1.13
+        ],
+        [
+         -1.588,
+         -1.742,
+         -1.877,
+         -2.004
+        ]
+       ],
+       [
+        [
+         -0.099,
+         -0.099,
+         -0.072,
+         -0.504
+        ],
+        [
+         -0.65,
+         -0.376,
+         -0.63,
+         -1.07
+        ],
+        [
+         -1.339,
+         -1.084,
+         -1.271,
+         -1.733
+        ],
+        [
+         -2.319,
+         -2.112,
+         -2.303,
+         -2.446
+        ]
+       ]
+      ]
+     }
+    },
+    "to_params": {
+     "ep": {
+      "yard_bands": [
+       1,
+       11,
+       21,
+       31,
+       41,
+       51,
+       61,
+       71,
+       81,
+       91,
+       100
+      ],
+      "dist_bands": [
+       1,
+       4,
+       8,
+       13,
+       100
+      ],
+      "table": [
+       [
+        [
+         5.976,
+         5.392,
+         4.927,
+         5.459
+        ],
+        [
+         5.541,
+         4.889,
+         4.354,
+         5.075
+        ],
+        [
+         4.818,
+         4.018,
+         3.579,
+         4.367
+        ],
+        [
+         3.335,
+         2.705,
+         2.592,
+         3.007
+        ]
+       ],
+       [
+        [
+         4.532,
+         4.614,
+         4.542,
+         4.101
+        ],
+        [
+         4.651,
+         4.314,
+         4.01,
+         3.56
+        ],
+        [
+         4.073,
+         3.632,
+         3.324,
+         2.896
+        ],
+        [
+         2.81,
+         2.49,
+         2.492,
+         2.469
+        ]
+       ],
+       [
+        [
+         3.904,
+         4.064,
+         3.917,
+         3.551
+        ],
+        [
+         3.964,
+         3.694,
+         3.422,
+         3.098
+        ],
+        [
+         3.411,
+         3.081,
+         2.838,
+         2.522
+        ],
+        [
+         2.128,
+         1.901,
+         1.93,
+         1.924
+        ]
+       ],
+       [
+        [
+         3.253,
+         3.395,
+         3.264,
+         2.948
+        ],
+        [
+         3.273,
+         3.013,
+         2.735,
+         2.427
+        ],
+        [
+         2.721,
+         2.344,
+         2.049,
+         1.698
+        ],
+        [
+         1.373,
+         0.938,
+         0.861,
+         0.81
+        ]
+       ],
+       [
+        [
+         2.653,
+         2.88,
+         2.662,
+         2.388
+        ],
+        [
+         2.741,
+         2.419,
+         2.142,
+         1.874
+        ],
+        [
+         2.161,
+         1.69,
+         1.406,
+         1.016
+        ],
+        [
+         0.603,
+         0.183,
+         0.028,
+         -0.083
+        ]
+       ],
+       [
+        [
+         2.097,
+         2.273,
+         2.104,
+         1.878
+        ],
+        [
+         2.142,
+         1.866,
+         1.587,
+         1.373
+        ],
+        [
+         1.593,
+         1.129,
+         0.877,
+         0.57
+        ],
+        [
+         0.059,
+         -0.263,
+         -0.375,
+         -0.433
+        ]
+       ],
+       [
+        [
+         1.522,
+         1.732,
+         1.527,
+         1.336
+        ],
+        [
+         1.622,
+         1.264,
+         1.04,
+         0.812
+        ],
+        [
+         1.085,
+         0.582,
+         0.361,
+         0.066
+        ],
+        [
+         -0.408,
+         -0.692,
+         -0.738,
+         -0.792
+        ]
+       ],
+       [
+        [
+         0.982,
+         1.253,
+         0.993,
+         0.661
+        ],
+        [
+         1.063,
+         0.742,
+         0.474,
+         0.138
+        ],
+        [
+         0.517,
+         0.069,
+         -0.214,
+         -0.543
+        ],
+        [
+         -0.928,
+         -1.188,
+         -1.362,
+         -1.417
+        ]
+       ],
+       [
+        [
+         0.383,
+         0.383,
+         0.412,
+         0.04
+        ],
+        [
+         0.487,
+         0.1,
+         -0.126,
+         -0.429
+        ],
+        [
+         -0.111,
+         -0.535,
+         -0.78,
+         -1.103
+        ],
+        [
+         -1.519,
+         -1.678,
+         -1.778,
+         -1.919
+        ]
+       ],
+       [
+        [
+         -0.09,
+         -0.09,
+         -0.068,
+         -0.452
+        ],
+        [
+         -0.624,
+         -0.35,
+         -0.612,
+         -0.995
+        ],
+        [
+         -0.593,
+         -0.989,
+         -1.254,
+         -1.585
+        ],
+        [
+         -2.297,
+         -2.047,
+         -2.304,
+         -2.424
+        ]
+       ]
+      ]
+     }
+    },
+    "steps": 0.42,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "plays": 170927,
+    "base": 0.46251,
+    "cand": 0.46252,
+    "delta": -2e-05,
+    "se": 7e-06,
+    "p": 0.98551,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 0.46501,
+      "cand": 0.46501
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 0.43359,
+      "cand": 0.43359
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 0.47879,
+      "cand": 0.47883
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 0.47852,
+      "cand": 0.47854
+     }
+    ],
+    "sec": {
+     "logloss": [
+      0.46250660388376796,
+      0.4625216889410469
+     ],
+     "brier": [
+      0.15418819494827335,
+      0.15419652728495004
+     ],
+     "final_margin": [
+      6.893916304516601,
+      6.893440801546063
+     ],
+     "final_total": [
+      7.323114575115858,
+      7.322373849688662
+     ]
+    },
+    "tuned_spread": 0.08,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "win-probability log loss 0.4625 → 0.4625"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 8 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 0 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Moves the weight 0.4 steps",
+      "pts": 0.21
+     },
+     {
+      "text": "Worse in 4 seasons",
+      "pts": 2.0
+     }
+    ],
+    "net": -2.21,
+    "status": "rejected",
+    "size": "small",
+    "summary": "Possession value 1st & 10 at own 25: +1.03 pts, midfield: +2.79, opponent 20: +4.77 → 1st & 10 at own 25: +0.99 pts, midfield: +2.66, opponent 20: +4.54: win-probability log loss 0.4625 → 0.4625; 0.0% confidence after correcting for 8 ideas tested (need 95%); better in 0 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "live",
+    "category": "live_margin",
+    "name": "Score, possession and pregame fade",
+    "what": "how much the possession counts and how fast GridIron's pregame margin fades as the clock runs",
+    "metric": "logloss",
+    "variant": "full",
+    "title": "Score, possession and pregame fade possession 0.633, pregame 1.136, clock -0.651 → possession 0.626, pregame 1.073, clock -0.067",
+    "from_params": {
+     "margin": {
+      "a_ep": 0.6333,
+      "b_prior": 1.1364,
+      "c_frac": -0.6509,
+      "sigma": 13.5,
+      "eps": 2.3
+     }
+    },
+    "to_params": {
+     "margin": {
+      "a_ep": 0.6258,
+      "b_prior": 1.0725,
+      "c_frac": -0.0667,
+      "sigma": 13.5,
+      "eps": 2.3
+     }
+    },
+    "steps": 1.17,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "plays": 170927,
+    "base": 0.46251,
+    "cand": 0.46299,
+    "delta": -0.00048,
+    "se": 0.0005,
+    "p": 0.82759,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 0.46501,
+      "cand": 0.46454
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 0.43359,
+      "cand": 0.43455
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 0.47879,
+      "cand": 0.47881
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 0.47852,
+      "cand": 0.48042
+     }
+    ],
+    "sec": {
+     "logloss": [
+      0.46250660388376796,
+      0.4629905985097658
+     ],
+     "brier": [
+      0.15418819494827335,
+      0.15443589448670897
+     ],
+     "final_margin": [
+      6.893916304516601,
+      6.89015571769413
+     ],
+     "final_total": [
+      7.323114575115858,
+      7.323114575115858
+     ]
+    },
+    "tuned_spread": 0.29,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "win-probability log loss 0.4625 → 0.4630"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 8 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 1 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Moves the weight 1.2 steps",
+      "pts": 0.58
+     },
+     {
+      "text": "Worse in 3 seasons",
+      "pts": 1.5
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -2.58,
+    "status": "rejected",
+    "size": "big",
+    "summary": "Score, possession and pregame fade possession 0.633, pregame 1.136, clock -0.651 → possession 0.626, pregame 1.073, clock -0.067: win-probability log loss 0.4625 → 0.4630; 0.0% confidence after correcting for 8 ideas tested (need 95%); better in 1 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "live",
+    "category": "live_margin",
+    "name": "Score, possession and pregame fade",
+    "what": "how much the possession counts and how fast GridIron's pregame margin fades as the clock runs",
+    "metric": "logloss",
+    "variant": "step",
+    "title": "Score, possession and pregame fade possession 0.633, pregame 1.136, clock -0.651 → possession 0.627, pregame 1.082, clock -0.151",
+    "from_params": {
+     "margin": {
+      "a_ep": 0.6333,
+      "b_prior": 1.1364,
+      "c_frac": -0.6509,
+      "sigma": 13.5,
+      "eps": 2.3
+     }
+    },
+    "to_params": {
+     "margin": {
+      "a_ep": 0.6269,
+      "b_prior": 1.0817,
+      "c_frac": -0.1509,
+      "sigma": 13.5,
+      "eps": 2.3
+     }
+    },
+    "steps": 1.0,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "plays": 170927,
+    "base": 0.46251,
+    "cand": 0.4628,
+    "delta": -0.00029,
+    "se": 0.000421,
+    "p": 0.76312,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 0.46501,
+      "cand": 0.46454
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 0.43359,
+      "cand": 0.43436
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 0.47879,
+      "cand": 0.47865
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 0.47852,
+      "cand": 0.47989
+     }
+    ],
+    "sec": {
+     "logloss": [
+      0.46250660388376796,
+      0.46279879122523004
+     ],
+     "brier": [
+      0.15418819494827335,
+      0.15434415987228028
+     ],
+     "final_margin": [
+      6.893916304516601,
+      6.888618509079287
+     ],
+     "final_total": [
+      7.323114575115858,
+      7.323114575115858
+     ]
+    },
+    "tuned_spread": 0.29,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "win-probability log loss 0.4625 → 0.4628"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 8 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 2 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     },
+     {
+      "text": "Worse in 2 seasons",
+      "pts": 1.0
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -2.0,
+    "status": "rejected",
+    "size": "small",
+    "summary": "Score, possession and pregame fade possession 0.633, pregame 1.136, clock -0.651 → possession 0.627, pregame 1.082, clock -0.151: win-probability log loss 0.4625 → 0.4628; 0.0% confidence after correcting for 8 ideas tested (need 95%); better in 2 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "live",
+    "category": "live_spread",
+    "name": "Live uncertainty",
+    "what": "how wide the range of final margins is at each point of the game",
+    "metric": "logloss",
+    "status": "holds",
+    "summary": "Live uncertainty: the best-fitting value is within the minimum meaningful change of the current one, so nothing to test."
+   },
+   {
+    "model": "live",
+    "category": "live_tails",
+    "name": "Tail calibration",
+    "what": "a correction for over- or under-confidence near 0% and 100%",
+    "metric": "logloss",
+    "variant": "full",
+    "title": "Tail calibration shift +0.002, stretch 0.826 → shift +0.024, stretch 0.829",
+    "from_params": {
+     "platt": {
+      "alpha": 0.00229,
+      "beta": 0.82557
+     }
+    },
+    "to_params": {
+     "platt": {
+      "alpha": 0.02359,
+      "beta": 0.82945
+     }
+    },
+    "steps": 0.43,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "plays": 170927,
+    "base": 0.46251,
+    "cand": 0.4629,
+    "delta": -0.00039,
+    "se": 0.000383,
+    "p": 0.84358,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 0.46501,
+      "cand": 0.4653
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 0.43359,
+      "cand": 0.43364
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 0.47879,
+      "cand": 0.47907
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 0.47852,
+      "cand": 0.47977
+     }
+    ],
+    "sec": {
+     "logloss": [
+      0.46250660388376796,
+      0.4629009744886539
+     ],
+     "brier": [
+      0.15418819494827335,
+      0.1543196904576586
+     ],
+     "final_margin": [
+      6.893916304516601,
+      6.893916304516601
+     ],
+     "final_total": [
+      7.323114575115858,
+      7.323114575115858
+     ]
+    },
+    "tuned_spread": 0.26,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "win-probability log loss 0.4625 → 0.4629"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 8 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 0 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Moves the weight 0.4 steps",
+      "pts": 0.21
+     },
+     {
+      "text": "Worse in 4 seasons",
+      "pts": 2.0
+     }
+    ],
+    "net": -2.21,
+    "status": "rejected",
+    "size": "small",
+    "summary": "Tail calibration shift +0.002, stretch 0.826 → shift +0.024, stretch 0.829: win-probability log loss 0.4625 → 0.4629; 0.0% confidence after correcting for 8 ideas tested (need 95%); better in 0 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "live",
+    "category": "live_total",
+    "name": "Live total",
+    "what": "how the projected final total combines the score so far, GridIron's pregame total and the clock",
+    "metric": "final_total",
+    "variant": "full",
+    "title": "Live total pregame 0.803, clock 9.39, possession 0.684 → pregame 0.900, clock 5.15, possession 0.698",
+    "from_params": {
+     "total": {
+      "t_prior": 0.8026,
+      "t_frac": 9.3898,
+      "t_ep": 0.6842
+     }
+    },
+    "to_params": {
+     "total": {
+      "t_prior": 0.8997,
+      "t_frac": 5.1524,
+      "t_ep": 0.6983
+     }
+    },
+    "steps": 2.82,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "plays": 171284,
+    "base": 7.32311,
+    "cand": 7.3301,
+    "delta": -0.00699,
+    "se": 0.00332,
+    "p": 0.98251,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 7.21156,
+      "cand": 7.22477
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 7.09943,
+      "cand": 7.10373
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 7.37656,
+      "cand": 7.385
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 7.75318,
+      "cand": 7.75259
+     }
+    ],
+    "sec": {
+     "logloss": [
+      0.46250660388376796,
+      0.46250660388376796
+     ],
+     "brier": [
+      0.15418819494827335,
+      0.15418819494827335
+     ],
+     "final_margin": [
+      6.893916304516601,
+      6.893916304516601
+     ],
+     "final_total": [
+      7.323114575115858,
+      7.330102448438039
+     ]
+    },
+    "tuned_spread": 0.66,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "final-total error 7.323 → 7.330"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 8 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 1 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Moves the weight 2.8 steps",
+      "pts": 1.41
+     },
+     {
+      "text": "Worse in 3 seasons",
+      "pts": 1.5
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -3.41,
+    "status": "rejected",
+    "size": "big",
+    "summary": "Live total pregame 0.803, clock 9.39, possession 0.684 → pregame 0.900, clock 5.15, possession 0.698: final-total error 7.323 → 7.330; 0.0% confidence after correcting for 8 ideas tested (need 95%); better in 1 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "live",
+    "category": "live_total",
+    "name": "Live total",
+    "what": "how the projected final total combines the score so far, GridIron's pregame total and the clock",
+    "metric": "final_total",
+    "variant": "step",
+    "title": "Live total pregame 0.803, clock 9.39, possession 0.684 → pregame 0.837, clock 7.89, possession 0.689",
+    "from_params": {
+     "total": {
+      "t_prior": 0.8026,
+      "t_frac": 9.3898,
+      "t_ep": 0.6842
+     }
+    },
+    "to_params": {
+     "total": {
+      "t_prior": 0.837,
+      "t_frac": 7.8898,
+      "t_ep": 0.6892
+     }
+    },
+    "steps": 1.0,
+    "onoff": false,
+    "turns": null,
+    "n": 995,
+    "plays": 171284,
+    "base": 7.32311,
+    "cand": 7.32754,
+    "delta": -0.00443,
+    "se": 0.002386,
+    "p": 0.96652,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 7.21156,
+      "cand": 7.22356
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 7.09943,
+      "cand": 7.1008
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 7.37656,
+      "cand": 7.38018
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 7.75318,
+      "cand": 7.75191
+     }
+    ],
+    "sec": {
+     "logloss": [
+      0.46250660388376796,
+      0.46250660388376796
+     ],
+     "brier": [
+      0.15418819494827335,
+      0.15418819494827335
+     ],
+     "final_margin": [
+      6.893916304516601,
+      6.893916304516601
+     ],
+     "final_total": [
+      7.323114575115858,
+      7.327542674114508
+     ]
+    },
+    "tuned_spread": 0.66,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "final-total error 7.323 → 7.328"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 8 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 1 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     },
+     {
+      "text": "Worse in 3 seasons",
+      "pts": 1.5
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -2.5,
+    "status": "rejected",
+    "size": "small",
+    "summary": "Live total pregame 0.803, clock 9.39, possession 0.684 → pregame 0.837, clock 7.89, possession 0.689: final-total error 7.323 → 7.328; 0.0% confidence after correcting for 8 ideas tested (need 95%); better in 1 of 4 seasons with 48+ games"
+   },
+   {
+    "model": "live",
+    "category": "live_market",
+    "name": "Betting line in the live margin",
+    "what": "how much of the pregame margin the live model starts from is the betting line before kickoff rather than GridIron's own number (a switch: off until approved)",
+    "metric": "logloss",
+    "variant": "full",
+    "title": "Betting line in the live margin off (GridIron's own margin) → betting line 100%, GridIron 0%",
+    "from_params": {
+     "margin": {
+      "a_ep": 0.6333,
+      "b_prior": 1.1364,
+      "c_frac": -0.6509,
+      "sigma": 13.5,
+      "eps": 2.3
+     }
+    },
+    "to_params": {
+     "margin": {
+      "a_ep": 0.6333,
+      "b_prior": 1.1364,
+      "c_frac": -0.6509,
+      "sigma": 13.5,
+      "eps": 2.3,
+      "w_market": 0.9975
+     }
+    },
+    "steps": 3.99,
+    "onoff": true,
+    "turns": "on",
+    "n": 995,
+    "plays": 170927,
+    "base": 0.46251,
+    "cand": 0.45281,
+    "delta": 0.00969,
+    "se": 0.002171,
+    "p": 0.0005,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 0.46501,
+      "cand": 0.45042
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 0.43359,
+      "cand": 0.42423
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 0.47879,
+      "cand": 0.47186
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 0.47852,
+      "cand": 0.47166
+     }
+    ],
+    "sec": {
+     "logloss": [
+      0.46250660388376796,
+      0.4528117529701927
+     ],
+     "brier": [
+      0.15418819494827335,
+      0.15011597041963487
+     ],
+     "final_margin": [
+      6.893916304516601,
+      6.750607497041081
+     ],
+     "final_total": [
+      7.323114575115858,
+      7.323114575115858
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 0.004,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "win-probability log loss 0.4625 → 0.4528"
+     },
+     {
+      "id": "significant",
+      "ok": true,
+      "text": "99.6% confidence after correcting for 8 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 4 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     },
+     {
+      "id": "confirmed",
+      "ok": true,
+      "text": "passed in two reviews with new games in between"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower win-probability log loss on 995 games it never saw: 0.4625 → 0.4528",
+      "pts": 4.0
+     },
+     {
+      "text": "Better in 4 seasons, more than the 3 required",
+      "pts": 0.5
+     },
+     {
+      "text": "Also improves win-probability Brier score (0.1542 → 0.1501)",
+      "pts": 0.5
+     },
+     {
+      "text": "Also improves final-margin error (6.894 → 6.751)",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Adds a factor the model did not use before",
+      "pts": 1.0
+     },
+     {
+      "text": "Moves the weight 4.0 steps",
+      "pts": 2.0
+     }
+    ],
+    "net": 2.5,
+    "status": "proposed",
+    "size": "big",
+    "summary": "Betting line in the live margin off (GridIron's own margin) → betting line 100%, GridIron 0%: win-probability log loss 0.4625 → 0.4528; 99.6% confidence after correcting for 8 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
+    "proposal": "R2026-12:live:live_market"
+   },
+   {
+    "model": "live",
+    "category": "live_market_total",
+    "name": "Betting total in the live total",
+    "what": "how much of the pregame total the live projection starts from is the betting total before kickoff rather than GridIron's own (a switch: off until approved)",
+    "metric": "final_total",
+    "variant": "full",
+    "title": "Betting total in the live total off (GridIron's own total) → betting line 100%, GridIron 0%",
+    "from_params": {
+     "total": {
+      "t_prior": 0.8026,
+      "t_frac": 9.3898,
+      "t_ep": 0.6842
+     }
+    },
+    "to_params": {
+     "total": {
+      "t_prior": 0.8026,
+      "t_frac": 9.3898,
+      "t_ep": 0.6842,
+      "w_market": 1.0
+     }
+    },
+    "steps": 4.0,
+    "onoff": true,
+    "turns": "on",
+    "n": 995,
+    "plays": 171284,
+    "base": 7.32311,
+    "cand": 7.20663,
+    "delta": 0.11648,
+    "se": 0.0281,
+    "p": 0.0005,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 272,
+      "base": 7.21156,
+      "cand": 7.1263
+     },
+     {
+      "season": 2024,
+      "n": 272,
+      "base": 7.09943,
+      "cand": 7.00065
+     },
+     {
+      "season": 2025,
+      "n": 272,
+      "base": 7.37656,
+      "cand": 7.29758
+     },
+     {
+      "season": 2026,
+      "n": 179,
+      "base": 7.75318,
+      "cand": 7.50627
+     }
+    ],
+    "sec": {
+     "logloss": [
+      0.46250660388376796,
+      0.46250660388376796
+     ],
+     "brier": [
+      0.15418819494827335,
+      0.15418819494827335
+     ],
+     "final_margin": [
+      6.893916304516601,
+      6.893916304516601
+     ],
+     "final_total": [
+      7.323114575115858,
+      7.206632867890041
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 0.004,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "995 games it never saw (need 500)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "final-total error 7.323 → 7.207"
+     },
+     {
+      "id": "significant",
+      "ok": true,
+      "text": "99.6% confidence after correcting for 8 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 4 of 4 seasons with 48+ games"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     },
+     {
+      "id": "confirmed",
+      "ok": true,
+      "text": "passed in two reviews with new games in between"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower final-total error on 995 games it never saw: 7.323 → 7.207",
+      "pts": 4.0
+     },
+     {
+      "text": "Better in 4 seasons, more than the 3 required",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Adds a factor the model did not use before",
+      "pts": 1.0
+     },
+     {
+      "text": "Moves the weight 4.0 steps",
+      "pts": 2.0
+     }
+    ],
+    "net": 1.5,
+    "status": "proposed",
+    "size": "big",
+    "summary": "Betting total in the live total off (GridIron's own total) → betting line 100%, GridIron 0%: final-total error 7.323 → 7.207; 99.6% confidence after correcting for 8 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
+    "proposal": "R2026-12:live:live_market_total"
+   },
+   {
+    "model": "players",
+    "category": "pl_history",
+    "name": "Last season's games",
+    "what": "how much a player's previous season counts next to this season's games",
+    "metric": "pts",
+    "from_params": {
+     "prev_weight": 0.1
+    },
+    "variant": "full",
+    "title": "Last season's games ×0.1 → ×0.15",
+    "to_params": {
+     "prev_weight": 0.15
+    },
+    "steps": 0.5,
+    "onoff": false,
+    "turns": null,
+    "n": 16544,
+    "base": 4.5884,
+    "cand": 4.5847,
+    "delta": 0.0037,
+    "se": 0.00452,
+    "p": 0.2054,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 4573,
+      "base": 4.4964,
+      "cand": 4.5071
+     },
+     {
+      "season": 2024,
+      "n": 4487,
+      "base": 4.6514,
+      "cand": 4.6409
+     },
+     {
+      "season": 2025,
+      "n": 4546,
+      "base": 4.5471,
+      "cand": 4.5458
+     },
+     {
+      "season": 2026,
+      "n": 2938,
+      "base": 4.6993,
+      "cand": 4.6799
+     }
+    ],
+    "sec": {
+     "pts": [
+      4.58838892899551,
+      4.584725938377604
+     ],
+     "rec": [
+      1.3481835679913583,
+      1.3459087156621792
+     ],
+     "yds": [
+      22.258151182839885,
+      22.21103365144316
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "16544 player-weeks it never saw (need 2000)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "expected PPR points error 4.588 → 4.585"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 10 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 3 of 4 seasons with 500+ player-weeks"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower expected PPR points error on 16544 player-weeks it never saw: 4.588 → 4.585",
+      "pts": 0.82
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 0.5 steps",
+      "pts": 0.25
+     },
+     {
+      "text": "Worse in 1 season",
+      "pts": 0.5
+     }
+    ],
+    "net": 0.07,
+    "status": "watching",
+    "size": "small",
+    "summary": "Last season's games ×0.1 → ×0.15: expected PPR points error 4.588 → 4.585; 0.0% confidence after correcting for 10 ideas tested (need 95%); better in 3 of 4 seasons with 500+ player-weeks"
+   },
+   {
+    "model": "players",
+    "category": "pl_volume_trust",
+    "name": "Volume trust",
+    "what": "how many team plays before a player's own target and carry share outweighs his position's average",
+    "metric": "pts",
+    "from_params": {
+     "k_ts": 12.0,
+     "k_cshare": 16.0
+    },
+    "variant": "full",
+    "title": "Volume trust ×0.80 of launch values → ×0.41 of launch values",
+    "to_params": {
+     "k_ts": 6.144,
+     "k_cshare": 8.192
+    },
+    "steps": 3.0,
+    "onoff": false,
+    "turns": null,
+    "n": 16544,
+    "base": 4.5884,
+    "cand": 4.5576,
+    "delta": 0.0308,
+    "se": 0.00403,
+    "p": 0.0005,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 4573,
+      "base": 4.4964,
+      "cand": 4.4673
+     },
+     {
+      "season": 2024,
+      "n": 4487,
+      "base": 4.6514,
+      "cand": 4.6165
+     },
+     {
+      "season": 2025,
+      "n": 4546,
+      "base": 4.5471,
+      "cand": 4.5192
+     },
+     {
+      "season": 2026,
+      "n": 2938,
+      "base": 4.6993,
+      "cand": 4.6676
+     }
+    ],
+    "sec": {
+     "pts": [
+      4.58838892899551,
+      4.557582079893649
+     ],
+     "rec": [
+      1.3481835679913583,
+      1.3463909610518603
+     ],
+     "yds": [
+      22.258151182839885,
+      22.061490371257058
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 0.005,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "16544 player-weeks it never saw (need 2000)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "expected PPR points error 4.588 → 4.558"
+     },
+     {
+      "id": "significant",
+      "ok": true,
+      "text": "99.5% confidence after correcting for 10 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 4 of 4 seasons with 500+ player-weeks"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     },
+     {
+      "id": "confirmed",
+      "ok": true,
+      "text": "passed in two reviews with new games in between"
+     },
+     {
+      "id": "one_at_a_time",
+      "ok": false,
+      "text": "a one-step move for this weight is queued first; the bigger move is re-tested after it"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower expected PPR points error on 16544 player-weeks it never saw: 4.588 → 4.558",
+      "pts": 4.0
+     },
+     {
+      "text": "Better in 4 seasons, more than the 3 required",
+      "pts": 0.5
+     },
+     {
+      "text": "Also improves scrimmage yards error (22.258 → 22.061)",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 3.0 steps",
+      "pts": 1.5
+     }
+    ],
+    "net": 3.5,
+    "status": "pending",
+    "size": "big",
+    "summary": "Volume trust ×0.80 of launch values → ×0.41 of launch values: expected PPR points error 4.588 → 4.558; 99.5% confidence after correcting for 10 ideas tested (need 95%); better in 4 of 4 seasons with 500+ player-weeks"
+   },
+   {
+    "model": "players",
+    "category": "pl_volume_trust",
+    "name": "Volume trust",
+    "what": "how many team plays before a player's own target and carry share outweighs his position's average",
+    "metric": "pts",
+    "from_params": {
+     "k_ts": 12.0,
+     "k_cshare": 16.0
+    },
+    "variant": "step",
+    "title": "Volume trust ×0.80 of launch values → ×0.64 of launch values",
+    "to_params": {
+     "k_ts": 9.6,
+     "k_cshare": 12.8
+    },
+    "steps": 1.0,
+    "onoff": false,
+    "turns": null,
+    "n": 16544,
+    "base": 4.5884,
+    "cand": 4.5754,
+    "delta": 0.013,
+    "se": 0.00158,
+    "p": 0.0005,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 4573,
+      "base": 4.4964,
+      "cand": 4.484
+     },
+     {
+      "season": 2024,
+      "n": 4487,
+      "base": 4.6514,
+      "cand": 4.6366
+     },
+     {
+      "season": 2025,
+      "n": 4546,
+      "base": 4.5471,
+      "cand": 4.5352
+     },
+     {
+      "season": 2026,
+      "n": 2938,
+      "base": 4.6993,
+      "cand": 4.6865
+     }
+    ],
+    "sec": {
+     "pts": [
+      4.58838892899551,
+      4.575418110507143
+     ],
+     "rec": [
+      1.3481835679913583,
+      1.347150131513205
+     ],
+     "yds": [
+      22.258151182839885,
+      22.175259900131262
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 0.005,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "16544 player-weeks it never saw (need 2000)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "expected PPR points error 4.588 → 4.575"
+     },
+     {
+      "id": "significant",
+      "ok": true,
+      "text": "99.5% confidence after correcting for 10 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 4 of 4 seasons with 500+ player-weeks"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     },
+     {
+      "id": "confirmed",
+      "ok": true,
+      "text": "passed in two reviews with new games in between"
+     },
+     {
+      "id": "one_at_a_time",
+      "ok": false,
+      "text": "a one-step move for this weight is queued first; the bigger move is re-tested after it"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower expected PPR points error on 16544 player-weeks it never saw: 4.588 → 4.575",
+      "pts": 4.0
+     },
+     {
+      "text": "Better in 4 seasons, more than the 3 required",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     }
+    ],
+    "net": 4.0,
+    "status": "pending",
+    "size": "small",
+    "summary": "Volume trust ×0.80 of launch values → ×0.64 of launch values: expected PPR points error 4.588 → 4.575; 99.5% confidence after correcting for 10 ideas tested (need 95%); better in 4 of 4 seasons with 500+ player-weeks"
+   },
+   {
+    "model": "players",
+    "category": "pl_efficiency_trust",
+    "name": "Efficiency trust",
+    "what": "how many targets and carries before a player's own catch rate, yards and touchdown rates are trusted",
+    "metric": "pts",
+    "from_params": {
+     "k_cr": 48.0,
+     "k_ypt": 96.0,
+     "k_adot": 32.0,
+     "k_ypc": 32.0,
+     "k_rutd": 32.0
+    },
+    "variant": "full",
+    "title": "Efficiency trust ×0.80 of launch values → ×0.41 of launch values",
+    "to_params": {
+     "k_cr": 24.576,
+     "k_ypt": 49.152,
+     "k_adot": 16.384,
+     "k_ypc": 16.384,
+     "k_rutd": 16.384
+    },
+    "steps": 3.0,
+    "onoff": false,
+    "turns": null,
+    "n": 16544,
+    "base": 4.5884,
+    "cand": 4.5823,
+    "delta": 0.0061,
+    "se": 0.00119,
+    "p": 0.0005,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 4573,
+      "base": 4.4964,
+      "cand": 4.4907
+     },
+     {
+      "season": 2024,
+      "n": 4487,
+      "base": 4.6514,
+      "cand": 4.6439
+     },
+     {
+      "season": 2025,
+      "n": 4546,
+      "base": 4.5471,
+      "cand": 4.5429
+     },
+     {
+      "season": 2026,
+      "n": 2938,
+      "base": 4.6993,
+      "cand": 4.6916
+     }
+    ],
+    "sec": {
+     "pts": [
+      4.58838892899551,
+      4.5822572931401755
+     ],
+     "rec": [
+      1.3481835679913583,
+      1.3472895306511838
+     ],
+     "yds": [
+      22.258151182839885,
+      22.21935818873658
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 0.005,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "16544 player-weeks it never saw (need 2000)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "expected PPR points error 4.588 → 4.582"
+     },
+     {
+      "id": "significant",
+      "ok": true,
+      "text": "99.5% confidence after correcting for 10 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 4 of 4 seasons with 500+ player-weeks"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     },
+     {
+      "id": "confirmed",
+      "ok": true,
+      "text": "passed in two reviews with new games in between"
+     },
+     {
+      "id": "one_at_a_time",
+      "ok": false,
+      "text": "a one-step move for this weight is queued first; the bigger move is re-tested after it"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower expected PPR points error on 16544 player-weeks it never saw: 4.588 → 4.582",
+      "pts": 4.0
+     },
+     {
+      "text": "Better in 4 seasons, more than the 3 required",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 3.0 steps",
+      "pts": 1.5
+     }
+    ],
+    "net": 3.0,
+    "status": "pending",
+    "size": "big",
+    "summary": "Efficiency trust ×0.80 of launch values → ×0.41 of launch values: expected PPR points error 4.588 → 4.582; 99.5% confidence after correcting for 10 ideas tested (need 95%); better in 4 of 4 seasons with 500+ player-weeks"
+   },
+   {
+    "model": "players",
+    "category": "pl_efficiency_trust",
+    "name": "Efficiency trust",
+    "what": "how many targets and carries before a player's own catch rate, yards and touchdown rates are trusted",
+    "metric": "pts",
+    "from_params": {
+     "k_cr": 48.0,
+     "k_ypt": 96.0,
+     "k_adot": 32.0,
+     "k_ypc": 32.0,
+     "k_rutd": 32.0
+    },
+    "variant": "step",
+    "title": "Efficiency trust ×0.80 of launch values → ×0.64 of launch values",
+    "to_params": {
+     "k_cr": 38.4,
+     "k_ypt": 76.8,
+     "k_adot": 25.6,
+     "k_ypc": 25.6,
+     "k_rutd": 25.6
+    },
+    "steps": 1.0,
+    "onoff": false,
+    "turns": null,
+    "n": 16544,
+    "base": 4.5884,
+    "cand": 4.5862,
+    "delta": 0.0021,
+    "se": 0.00039,
+    "p": 0.0005,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 4573,
+      "base": 4.4964,
+      "cand": 4.4943
+     },
+     {
+      "season": 2024,
+      "n": 4487,
+      "base": 4.6514,
+      "cand": 4.6487
+     },
+     {
+      "season": 2025,
+      "n": 4546,
+      "base": 4.5471,
+      "cand": 4.5457
+     },
+     {
+      "season": 2026,
+      "n": 2938,
+      "base": 4.6993,
+      "cand": 4.6967
+     }
+    ],
+    "sec": {
+     "pts": [
+      4.58838892899551,
+      4.586242859834464
+     ],
+     "rec": [
+      1.3481835679913583,
+      1.3478064383661323
+     ],
+     "yds": [
+      22.258151182839885,
+      22.243355718348823
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 0.005,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "16544 player-weeks it never saw (need 2000)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "expected PPR points error 4.588 → 4.586"
+     },
+     {
+      "id": "significant",
+      "ok": true,
+      "text": "99.5% confidence after correcting for 10 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 4 of 4 seasons with 500+ player-weeks"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     },
+     {
+      "id": "confirmed",
+      "ok": true,
+      "text": "passed in two reviews with new games in between"
+     },
+     {
+      "id": "one_at_a_time",
+      "ok": false,
+      "text": "a one-step move for this weight is queued first; the bigger move is re-tested after it"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower expected PPR points error on 16544 player-weeks it never saw: 4.588 → 4.586",
+      "pts": 4.0
+     },
+     {
+      "text": "Better in 4 seasons, more than the 3 required",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     }
+    ],
+    "net": 4.0,
+    "status": "pending",
+    "size": "small",
+    "summary": "Efficiency trust ×0.80 of launch values → ×0.64 of launch values: expected PPR points error 4.588 → 4.586; 99.5% confidence after correcting for 10 ideas tested (need 95%); better in 4 of 4 seasons with 500+ player-weeks"
+   },
+   {
+    "model": "players",
+    "category": "pl_passing_trust",
+    "name": "Passing trust",
+    "what": "how many attempts before a quarterback's own completion, yardage, touchdown and interception rates are trusted",
+    "metric": "pts",
+    "from_params": {
+     "k_pcmp": 60,
+     "k_pass": 120
+    },
+    "variant": "full",
+    "title": "Passing trust ×1.00 of launch values → ×1.95 of launch values",
+    "to_params": {
+     "k_pcmp": 117.1875,
+     "k_pass": 234.375
+    },
+    "steps": 3.0,
+    "onoff": false,
+    "turns": null,
+    "n": 16544,
+    "base": 4.5884,
+    "cand": 4.5884,
+    "delta": 0.0,
+    "se": 0.0,
+    "p": 1.0,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 4573,
+      "base": 4.4964,
+      "cand": 4.4964
+     },
+     {
+      "season": 2024,
+      "n": 4487,
+      "base": 4.6514,
+      "cand": 4.6514
+     },
+     {
+      "season": 2025,
+      "n": 4546,
+      "base": 4.5471,
+      "cand": 4.5471
+     },
+     {
+      "season": 2026,
+      "n": 2938,
+      "base": 4.6993,
+      "cand": 4.6993
+     }
+    ],
+    "sec": {
+     "pts": [
+      4.58838892899551,
+      4.58838892899551
+     ],
+     "rec": [
+      1.3481835679913583,
+      1.3481835679913583
+     ],
+     "yds": [
+      22.258151182839885,
+      22.258151182839885
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "16544 player-weeks it never saw (need 2000)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "expected PPR points error 4.588 → 4.588"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 10 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 0 of 4 seasons with 500+ player-weeks"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Moves the weight 3.0 steps",
+      "pts": 1.5
+     },
+     {
+      "text": "Worse in 4 seasons",
+      "pts": 2.0
+     }
+    ],
+    "net": -3.5,
+    "status": "rejected",
+    "size": "big",
+    "summary": "Passing trust ×1.00 of launch values → ×1.95 of launch values: expected PPR points error 4.588 → 4.588; 0.0% confidence after correcting for 10 ideas tested (need 95%); better in 0 of 4 seasons with 500+ player-weeks"
+   },
+   {
+    "model": "players",
+    "category": "pl_passing_trust",
+    "name": "Passing trust",
+    "what": "how many attempts before a quarterback's own completion, yardage, touchdown and interception rates are trusted",
+    "metric": "pts",
+    "from_params": {
+     "k_pcmp": 60,
+     "k_pass": 120
+    },
+    "variant": "step",
+    "title": "Passing trust ×1.00 of launch values → ×1.25 of launch values",
+    "to_params": {
+     "k_pcmp": 75.0,
+     "k_pass": 150.0
+    },
+    "steps": 1.0,
+    "onoff": false,
+    "turns": null,
+    "n": 16544,
+    "base": 4.5884,
+    "cand": 4.5884,
+    "delta": 0.0,
+    "se": 0.0,
+    "p": 1.0,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 4573,
+      "base": 4.4964,
+      "cand": 4.4964
+     },
+     {
+      "season": 2024,
+      "n": 4487,
+      "base": 4.6514,
+      "cand": 4.6514
+     },
+     {
+      "season": 2025,
+      "n": 4546,
+      "base": 4.5471,
+      "cand": 4.5471
+     },
+     {
+      "season": 2026,
+      "n": 2938,
+      "base": 4.6993,
+      "cand": 4.6993
+     }
+    ],
+    "sec": {
+     "pts": [
+      4.58838892899551,
+      4.58838892899551
+     ],
+     "rec": [
+      1.3481835679913583,
+      1.3481835679913583
+     ],
+     "yds": [
+      22.258151182839885,
+      22.258151182839885
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "16544 player-weeks it never saw (need 2000)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "expected PPR points error 4.588 → 4.588"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 10 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 0 of 4 seasons with 500+ player-weeks"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     },
+     {
+      "text": "Worse in 4 seasons",
+      "pts": 2.0
+     }
+    ],
+    "net": -2.5,
+    "status": "rejected",
+    "size": "small",
+    "summary": "Passing trust ×1.00 of launch values → ×1.25 of launch values: expected PPR points error 4.588 → 4.588; 0.0% confidence after correcting for 10 ideas tested (need 95%); better in 0 of 4 seasons with 500+ player-weeks"
+   },
+   {
+    "model": "players",
+    "category": "pl_opponent",
+    "name": "Opponent pass defence",
+    "what": "how strongly the opposing pass defence moves a receiver's yards per target",
+    "metric": "pts",
+    "from_params": {
+     "opp_scale": 1.0
+    },
+    "variant": "full",
+    "title": "Opponent pass defence ×1 → ×0.5",
+    "to_params": {
+     "opp_scale": 0.5
+    },
+    "steps": 2.0,
+    "onoff": false,
+    "turns": null,
+    "n": 16544,
+    "base": 4.5884,
+    "cand": 4.589,
+    "delta": -0.0006,
+    "se": 0.00113,
+    "p": 0.68666,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 4573,
+      "base": 4.4964,
+      "cand": 4.4959
+     },
+     {
+      "season": 2024,
+      "n": 4487,
+      "base": 4.6514,
+      "cand": 4.6471
+     },
+     {
+      "season": 2025,
+      "n": 4546,
+      "base": 4.5471,
+      "cand": 4.5524
+     },
+     {
+      "season": 2026,
+      "n": 2938,
+      "base": 4.6993,
+      "cand": 4.7017
+     }
+    ],
+    "sec": {
+     "pts": [
+      4.58838892899551,
+      4.588973642424733
+     ],
+     "rec": [
+      1.3481835679913583,
+      1.3481835679913583
+     ],
+     "yds": [
+      22.258151182839885,
+      22.23889336581095
+     ]
+    },
+    "tuned_spread": 1.0,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "16544 player-weeks it never saw (need 2000)"
+     },
+     {
+      "id": "better",
+      "ok": false,
+      "text": "expected PPR points error 4.588 → 4.589"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 10 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 2 of 4 seasons with 500+ player-weeks"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [],
+    "cons": [
+     {
+      "text": "Moves the weight 2.0 steps",
+      "pts": 1.0
+     },
+     {
+      "text": "Worse in 2 seasons",
+      "pts": 1.0
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -2.5,
+    "status": "rejected",
+    "size": "big",
+    "summary": "Opponent pass defence ×1 → ×0.5: expected PPR points error 4.588 → 4.589; 0.0% confidence after correcting for 10 ideas tested (need 95%); better in 2 of 4 seasons with 500+ player-weeks"
+   },
+   {
+    "model": "players",
+    "category": "pl_opponent",
+    "name": "Opponent pass defence",
+    "what": "how strongly the opposing pass defence moves a receiver's yards per target",
+    "metric": "pts",
+    "from_params": {
+     "opp_scale": 1.0
+    },
+    "variant": "step",
+    "title": "Opponent pass defence ×1 → ×0.75",
+    "to_params": {
+     "opp_scale": 0.75
+    },
+    "steps": 1.0,
+    "onoff": false,
+    "turns": null,
+    "n": 16544,
+    "base": 4.5884,
+    "cand": 4.5883,
+    "delta": 0.0001,
+    "se": 0.00037,
+    "p": 0.43128,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 4573,
+      "base": 4.4964,
+      "cand": 4.496
+     },
+     {
+      "season": 2024,
+      "n": 4487,
+      "base": 4.6514,
+      "cand": 4.6496
+     },
+     {
+      "season": 2025,
+      "n": 4546,
+      "base": 4.5471,
+      "cand": 4.5486
+     },
+     {
+      "season": 2026,
+      "n": 2938,
+      "base": 4.6993,
+      "cand": 4.7
+     }
+    ],
+    "sec": {
+     "pts": [
+      4.58838892899551,
+      4.5883219712218635
+     ],
+     "rec": [
+      1.3481835679913583,
+      1.3481835679913583
+     ],
+     "yds": [
+      22.258151182839885,
+      22.246986201116528
+     ]
+    },
+    "tuned_spread": 1.0,
+    "p_adj": 1.0,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "16544 player-weeks it never saw (need 2000)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "expected PPR points error 4.588 → 4.588"
+     },
+     {
+      "id": "significant",
+      "ok": false,
+      "text": "0.0% confidence after correcting for 10 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": false,
+      "text": "better in 2 of 4 seasons with 500+ player-weeks"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower expected PPR points error on 16544 player-weeks it never saw: 4.588 → 4.588",
+      "pts": 0.27
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 1.0 step",
+      "pts": 0.5
+     },
+     {
+      "text": "Worse in 2 seasons",
+      "pts": 1.0
+     },
+     {
+      "text": "Most of the gain comes from one season",
+      "pts": 0.5
+     }
+    ],
+    "net": -1.73,
+    "status": "watching",
+    "size": "small",
+    "summary": "Opponent pass defence ×1 → ×0.75: expected PPR points error 4.588 → 4.588; 0.0% confidence after correcting for 10 ideas tested (need 95%); better in 2 of 4 seasons with 500+ player-weeks"
+   },
+   {
+    "model": "players",
+    "category": "pl_script",
+    "name": "Game script",
+    "what": "how strongly the point spread shifts a team between passing and running",
+    "metric": "pts",
+    "from_params": {
+     "script_scale": 1.0
+    },
+    "variant": "full",
+    "title": "Game script ×1 → ×0",
+    "to_params": {
+     "script_scale": 0.0
+    },
+    "steps": 2.0,
+    "onoff": true,
+    "turns": "off",
+    "n": 16544,
+    "base": 4.5884,
+    "cand": 4.5844,
+    "delta": 0.004,
+    "se": 0.00173,
+    "p": 0.006,
+    "blocks": [
+     {
+      "season": 2023,
+      "n": 4573,
+      "base": 4.4964,
+      "cand": 4.4968
+     },
+     {
+      "season": 2024,
+      "n": 4487,
+      "base": 4.6514,
+      "cand": 4.6511
+     },
+     {
+      "season": 2025,
+      "n": 4546,
+      "base": 4.5471,
+      "cand": 4.5382
+     },
+     {
+      "season": 2026,
+      "n": 2938,
+      "base": 4.6993,
+      "cand": 4.6901
+     }
+    ],
+    "sec": {
+     "pts": [
+      4.58838892899551,
+      4.584368286439741
+     ],
+     "rec": [
+      1.3481835679913583,
+      1.3475063310810929
+     ],
+     "yds": [
+      22.258151182839885,
+      22.257399547064498
+     ]
+    },
+    "tuned_spread": 0.0,
+    "p_adj": 0.036,
+    "checks": [
+     {
+      "id": "enough",
+      "ok": true,
+      "text": "16544 player-weeks it never saw (need 2000)"
+     },
+     {
+      "id": "better",
+      "ok": true,
+      "text": "expected PPR points error 4.588 → 4.584"
+     },
+     {
+      "id": "significant",
+      "ok": true,
+      "text": "96.4% confidence after correcting for 10 ideas tested (need 95%)"
+     },
+     {
+      "id": "consistent",
+      "ok": true,
+      "text": "better in 3 of 4 seasons with 500+ player-weeks"
+     },
+     {
+      "id": "no_damage",
+      "ok": true,
+      "text": "no other measure worse beyond tolerance"
+     },
+     {
+      "id": "confirmed",
+      "ok": true,
+      "text": "passed in two reviews with new games in between"
+     }
+    ],
+    "pros": [
+     {
+      "text": "Lower expected PPR points error on 16544 player-weeks it never saw: 4.588 → 4.584",
+      "pts": 2.31
+     },
+     {
+      "text": "Simpler: removes a factor",
+      "pts": 0.5
+     }
+    ],
+    "cons": [
+     {
+      "text": "Moves the weight 2.0 steps",
+      "pts": 1.0
+     },
+     {
+      "text": "Worse in 1 season",
+      "pts": 0.5
+     },
+     {
+      "text": "Evidence only just clears the bar",
+      "pts": 0.5
+     }
+    ],
+    "net": 0.81,
+    "status": "proposed",
+    "size": "big",
+    "summary": "Game script ×1 → ×0: expected PPR points error 4.588 → 4.584; 96.4% confidence after correcting for 10 ideas tested (need 95%); better in 3 of 4 seasons with 500+ player-weeks",
+    "proposal": "R2026-12:players:pl_script"
+   }
+  ],
+  "applied": [],
+  "proposed": [
+   "R2026-12:live:live_market",
+   "R2026-12:live:live_market_total",
+   "R2026-12:players:pl_script"
+  ],
+  "date": "2026-12-03",
+  "tested": 33,
+  "games": 2050
  }
 ]
