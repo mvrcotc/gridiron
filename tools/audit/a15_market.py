@@ -4,11 +4,10 @@ first seen) and against nflverse's player stats; the summary and the page are re
 number on each side is re-picked from the latest odds snapshot."""
 import os, re, json, math, datetime, subprocess
 from collections import defaultdict
-from common import num, rows, DATA, PIPE, ROOT
+from common import num, rows, js_fixed, DATA, PIPE, ROOT
 
 COL={'qry':'receiving_yards','qrec':'receptions','qru':'rushing_yards','qpy':'passing_yards'}
 def t(s): return datetime.datetime.fromisoformat(str(s).replace('Z','+00:00'))
-def jsr1(x): return math.floor(x*10+0.5)/10
 def figs(s): return [float(x) for x in re.findall(r'\d+(?:\.\d+)?',s or '')]
 
 def run(A):
@@ -99,7 +98,7 @@ def run(A):
             tl={x[0]:x for x in C.get('tiles') or []}
             for key,rec,p in (('gi',gi,pc(gi)),('under',un,pc(un))):
                 x=tl.get(key) or [None,'','']
-                if p is not None and not any(abs(v-jsr1(p))<0.051 for v in figs(x[1])): bad.append('tile %s shows %s, recompute %.1f%%'%(key,x[1],p))
+                if p is not None and not any(abs(v-js_fixed(p,1))<0.051 for v in figs(x[1])): bad.append('tile %s shows %s, recompute %.1f%%'%(key,x[1],p))
                 if not x[2].startswith('%d-%d'%(rec[0],rec[1])): bad.append('tile %s should give %d-%d'%(key,rec[0],rec[1]))
     G={g['id']:g for g in D.get('games',[])}
     for c in R.get('cards') or []:

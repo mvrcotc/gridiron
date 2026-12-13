@@ -26,7 +26,7 @@ refresh.py            runs a lane of stages; stops before publishing on any fail
 
 ```bash
 python3 refresh.py --lane live     # lines, injuries, weather, projections, props, site, audit
-python3 refresh.py --lane daily    # also nflverse sources, stats and the backtest; full audit
+python3 refresh.py --lane daily    # also the weekly model review and new line, prop and odds snapshots; full audit
 python3 refresh.py --list
 python3 refresh.py --stage props
 ```
@@ -45,7 +45,7 @@ python3 refresh.py --stage props
 | `teams` | standings and season statistics for all 32 teams, this season and last (records, division/conference/home/away splits, points, ATS, O/U, streaks, yards, turnover margin); ESPN finals count before nflverse catches up |
 | `injuries` | injury report matched by ESPN athlete ID, name+team only when no ID exists |
 | `project` | player projections: model inputs -> weather -> injury fallout -> simulate |
-| `backtest` | (daily) track record from the exact live model, plus held-out tests of excluded ingredients |
+| `backtest` | track record from the exact live model, plus held-out tests of excluded ingredients; every lane rebuilds it from the nflverse history it fetched (the audit recomputes it from that history), only the daily lane commits it |
 | `predict` | game predictions from that same model; carries the live model's constants into the data |
 | `ledger` | freezes GridIron's last pre-kickoff call for each game at kickoff, beside the first line it saw, the closing line and the final score -- the since-launch record (`pipeline/ledger.json`, also published with the data so refreshes that do not commit keep it) |
 | `lines` | line movement: each finished game's opening and closing line from one book (ESPN's game summary), stored once in `pipeline/learning/lines.json`; does the line move toward GridIron? The daily lane also fetches up to 150 not-yet-stored games a run, newest first, back to 2023 (`pipeline/lines.py`) |

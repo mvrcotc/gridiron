@@ -6,12 +6,11 @@ pipeline code imported is engine2, for the ratings' own per-game expectations.""
 import os, sys, re, csv, json, math, statistics, subprocess
 from collections import defaultdict, Counter
 import numpy as np
-from common import num, rows, DATA, PIPE, ROOT
+from common import num, rows, js_fixed, DATA, PIPE, ROOT
 
 REL={'STL':'LA','SD':'LAC','OAK':'LV'}    # team-week files use today's codes, the schedule the codes of the day
 RK=('kY','cY','kP','cP','kT','cT','kO','cO','kE','cE','kS','cS','decay')
 PARTS=('yards','finish','turnovers','nonoff')
-def jsr(x): return int(math.floor(x+0.5))          # the page rounds with toFixed (halves up), not Python's half-to-even
 def lead(t):
     m=re.match(r'\s*(-?[\d.]+)',t or ''); return float(m.group(1)) if m else None
 
@@ -147,7 +146,8 @@ def run(A):
         for sd,act in (('h',ah),('a',aa)):
             st=g['stats'][sd]['act']
             if (st['yd'],st['td'],st['to'])!=(act['yds'],act['td'],act['to']): bad.append('%s %s box %s, nflverse %s'%(g['gid'],sd,st,act))
-        if abs(sum(g['parts'].values())-g['miss'])>0.02: bad.append('%s parts sum to %+.2f, the miss is %+.2f'%(g['gid'],sum(g['parts'].values()),g['miss']))
+        # five parts and the miss are each stored to 0.01, so their sums can honestly differ by up to 0.03
+        if abs(sum(g['parts'].values())-g['miss'])>0.0301: bad.append('%s parts sum to %+.2f, the miss is %+.2f'%(g['gid'],sum(g['parts'].values()),g['miss']))
         nb+=1
     A.check('RV2','Each miss splits into yardage, finishing, turnovers, other scores and blend exactly as rebuilt from nflverse\'s box score, and the parts add up',bad,nb)
 
@@ -296,11 +296,11 @@ def run(A):
     Rn=json.load(open(out)); LR=LG.get('record') or {}
     bad=[]; acc=Rn.get('acc') or {}; su=LR.get('su'); fav=LR.get('fav')
     if su and sum(su[:2]):
-        p=jsr(100*su[0]/(su[0]+su[1])); t=acc.get('text') or ''
+        p=int(js_fixed(100*su[0]/(su[0]+su[1]))); t=acc.get('text') or ''
         if acc.get('hidden'): bad.append('the badge is hidden although %d calls have settled'%(su[0]+su[1]))
         if '%d%%'%p not in t or '%d–%d'%(su[0],su[1]) not in t: bad.append('badge shows "%s", the ledger gives %d%% (%d-%d)'%(t,p,su[0],su[1]))
         if fav and sum(fav[:2]):
-            pf=jsr(100*fav[0]/(fav[0]+fav[1]))
+            pf=int(js_fixed(100*fav[0]/(fav[0]+fav[1])))
             if 'Vegas favourite %d%%'%pf not in t: bad.append('badge should show the closing favourite\'s %d%% beside GridIron\'s'%pf)
             if 'won %d of %d'%(fav[0],fav[0]+fav[1]) not in (acc.get('title') or ''): bad.append('badge explanation does not state the favourite\'s %d of %d'%(fav[0],fav[0]+fav[1]))
     elif not acc.get('hidden'): bad.append('the badge shows a record with nothing settled')
@@ -309,7 +309,7 @@ def run(A):
     bad=[]; MR=(Rn.get('model') or {}).get('reviews') or {}
     tl={x[0].lower():' '.join(x) for x in MR.get('tiles') or []}
     for k,want in (('reviewed','%d calls'%S['reviewed']),('mostly chance',str(S['verdicts']['chance'])),('misjudged a team',str(S['verdicts']['misjudged'])),
-                   ('part of each',str(S['verdicts']['both'])),('ratings move','%.1f pts'%(jsr(num(S['shift'])*10)/10))):
+                   ('part of each',str(S['verdicts']['both'])),('ratings move','%.1f pts'%js_fixed(num(S['shift']),1))):
         if want not in tl.get(k,''): bad.append('review tile "%s" should show %s, shows "%s"'%(k,want,tl.get(k)))
     rws=MR.get('rows') or []
     if len(rws)!=S['wrong']: bad.append('%d wrong calls listed, the reviews have %d'%(len(rws),S['wrong']))

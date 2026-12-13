@@ -11,7 +11,7 @@ to apply twice to the same projections. Nothing here is hand-tuned per week:
 the fitted constants in pipeline/*.json were fitted once on historical seasons and are
 reused, so a refresh cannot quietly re-tune the model to flatter the current slate.
 """
-import os,sys,json,subprocess,time,urllib.request,datetime,shutil,re,glob,unicodedata
+import os,sys,json,subprocess,time,urllib.request,datetime,shutil,re,glob,unicodedata,email.utils
 LANE=None
 
 ROOT=os.path.dirname(os.path.abspath(__file__))
@@ -22,18 +22,30 @@ UA={}   # ESPN's site API returns 403 to browser-style User-Agents; urllib's def
 
 def say(m): print('  '+m,flush=True)
 def head(m): print('\n\033[1m%s\033[0m'%m,flush=True)
-def fetch(url,dest=None,tries=3):
+def retry_after(e):
+    """seconds a 429/503 asks us to wait (Retry-After as seconds or an HTTP date); None when it does not say"""
+    v=(getattr(e,'headers',None) or {}).get('Retry-After')
+    if not v: return None
+    try: return max(0.0,float(v))
+    except ValueError: pass
+    try: return max(0.0,(email.utils.parsedate_to_datetime(v)-datetime.datetime.now(datetime.timezone.utc)).total_seconds())
+    except (TypeError,ValueError): return None
+def fetch(url,dest=None,tries=3,timeout=60,deadline=None):
+    """GET with retries. A 429 or 503 waits as long as Retry-After asks (10s, 20s, ... when it does not say) and is not
+    retried when that is over two minutes; anything else backs off 1.2s, 2.4s, ... No wait runs past `deadline`."""
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=timeout) as r:
                 b=r.read()
             if dest:
                 os.makedirs(os.path.dirname(dest),exist_ok=True); tmp=dest+'.part'
                 open(tmp,'wb').write(b); os.replace(tmp,dest); return dest        # never leave a half-written file
             return json.loads(b)
         except Exception as e:
-            if i==tries-1: raise
-            time.sleep(1.2)
+            busy=getattr(e,'code',None) in (429,503); ra=retry_after(e) if busy else None
+            wait=ra if ra is not None else 10*2**i if busy else 1.2*2**i
+            if i==tries-1 or wait>120 or (deadline and time.time()+wait>deadline): raise
+            time.sleep(wait)
 
 NFLVERSE='https://github.com/nflverse/nflverse-data/releases/download'
 def season_now():
@@ -120,27 +132,62 @@ def stage_weather():
                                 (tuple(range(71,78))+(85,86),'snow','Snow'),((95,96,99),'storm','Thunderstorm')):
             if c in codes: return fam,label
         return 'cloud','Cloudy'
-    D=json.load(open(GI)); n=rec=0; missing=[]
+    D=json.load(open(GI)); n=rec=done=0; missing=[]; todo=[]; err={}
+    stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'); D['wxrun']=stamp
+    deadline=time.time()+480            # retries included, the stage gives up after 8 minutes (handshake stalls of 5-6 minutes have been logged)
     for g in D['games']:
         name='%s@%s'%(g['a'],g['h'])
         site=NEU.get(vkey(g.get('venue'))) if g.get('neutral') else STAD.get(g['h'])
         if not site: missing.append('%s: no coordinates for %s'%(name,g.get('venue'))); continue
+        if g.get('state')=='post' and g.get('rtemp') is not None: done+=1; continue     # finished and recorded: nothing left to fetch
         kick=datetime.datetime.fromisoformat(g['date'].replace('Z','+00:00'))
         u=('https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&hourly=wind_speed_10m,wind_gusts_10m,temperature_2m,precipitation,weather_code'
            '&wind_speed_unit=mph&temperature_unit=fahrenheit&timezone=UTC&past_days=7&forecast_days=16')%site
-        try: H=fetch(u)['hourly']
-        except Exception as e: missing.append('%s: %s'%(name,str(e)[:60])); continue
-        want=kick.strftime('%Y-%m-%dT%H:00')
-        if want not in H['time']: missing.append('%s: kickoff hour %s outside the forecast window'%(name,want)); continue
-        i=H['time'].index(want)
-        g['wsus']=round(H['wind_speed_10m'][i],1); g['wgust2']=round(H['wind_gusts_10m'][i],1); n+=1
-        if g.get('state')=='post' and g.get('rtemp') is None:
-            g['rtemp']=round(H['temperature_2m'][i]); g['rwind']=round(H['wind_speed_10m'][i]); g['rgust']=round(H['wind_gusts_10m'][i])
-            g['rprecip']=round(sum(x or 0 for x in H['precipitation'][i:i+3]),2); g['rfam'],g['rlabel']=wmo(H['weather_code'][i]); rec+=1
-        time.sleep(0.2)
+        todo.append((g,name,u,kick.strftime('%Y-%m-%dT%H:00')))
+    stop=None
+    for rnd in (0,1):                   # a miss is tried again after every other game: timeouts and 503s come in bursts
+        for g,name,u,want in todo:
+            if rnd and g['id'] not in err: continue
+            if stop or time.time()>deadline: err.setdefault(g['id'],stop or 'weather stage out of time'); continue
+            try: H=fetch(u,tries=4,timeout=20,deadline=deadline)['hourly']      # 4 tries outlast a per-minute limit (10+20+40s)
+            except Exception as e:
+                err[g['id']]=str(e)[:60]
+                if getattr(e,'code',None)==429: stop='not asked: Open-Meteo still rate-limits this runner'   # its limits are per IP
+                continue
+            err.pop(g['id'],None)
+            if want not in H['time']: missing.append('%s: kickoff hour %s outside the forecast window'%(name,want)); continue
+            i=H['time'].index(want)
+            g['wsus']=round(H['wind_speed_10m'][i],1); g['wgust2']=round(H['wind_gusts_10m'][i],1); g['wxat']=stamp; g['wxk']=want; n+=1
+            if g.get('state')=='post' and g.get('rtemp') is None:
+                g['rtemp']=round(H['temperature_2m'][i]); g['rwind']=round(H['wind_speed_10m'][i]); g['rgust']=round(H['wind_gusts_10m'][i])
+                g['rprecip']=round(sum(x or 0 for x in H['precipitation'][i:i+3]),2); g['rfam'],g['rlabel']=wmo(H['weather_code'][i]); rec+=1
+            time.sleep(0.2)
+    # No fresh reading: keep the newest earlier one for the same kickoff hour -- this file's (the committed baseline) or the
+    # last published build's (the live lane commits nothing) -- with the time it was fetched. The audit (P9) decides whether
+    # it is recent enough to publish, and the page shows its age. A reading with no fetch time is never chosen.
+    pub=None; kept=0
+    for g,name,u,want in todo:
+        if g['id'] not in err: continue
+        if pub is None: pub=published_games()
+        old=[x for x in (g,pub.get(g['id']) or {}) if x.get('wsus') is not None and x.get('wxat') and x.get('wxk')==want]
+        if old:
+            b=max(old,key=lambda x:x['wxat']); g.update({k:b.get(k) for k in ('wsus','wgust2','wxat','wxk')}); kept+=1
+            missing.append('%s: %s -- kept the reading fetched %s'%(name,err[g['id']],b['wxat']))
+        else: missing.append('%s: %s'%(name,err[g['id']]))
     json.dump(D,open(GI,'w'),separators=(',',':'))
-    say('sustained wind for %d of %d venues; recorded conditions added for %d finished games'%(n,len(D['games']),rec))
+    say('sustained wind for %d of %d venues (%d finished and already recorded%s); recorded conditions added for %d finished games'
+        %(n,len(D['games']),done,', %d kept from an earlier fetch'%kept if kept else '',rec))
     for m in missing: say('!! no weather: '+m)
+
+def published_games():
+    """games of the last published build, by id ({} when GRIDIRON_SITE_URL is unset or the site cannot be read)"""
+    base=os.environ.get('GRIDIRON_SITE_URL','').rstrip('/')
+    if not base: return {}
+    try:
+        v=fetch(base+'/version.json',tries=2,timeout=20)
+        return {g['id']:g for g in fetch(base+'/'+v['data'],tries=2,timeout=30).get('games') or []}
+    except Exception as e:
+        say('no published build to fall back on (%s)'%str(e)[:60]); return {}
 
 def run(script,label,args=()):
     r=subprocess.run([sys.executable,os.path.join(PIPE,script)]+list(args),capture_output=True,text=True,cwd=PIPE)
@@ -163,7 +210,11 @@ def stage_injuries(): run('injuries.py','injuries')
 def stage_tables():  run('tables.py','tables')
 def stage_project(): run('project.py','project')
 def stage_learn():   run('learn.py','learn',['review','--update-history'])
-def stage_backtest(): run('backtest.py','backtest')
+def stage_backtest():
+    """every lane rebuilds the track from the nflverse history it just fetched and the committed weights, because the
+    audit recomputes it from that same history: nflverse revises past seasons, and a track left over from the last
+    committed daily run would block every live publish until a daily run succeeds. Only the daily lane commits it"""
+    run('backtest.py','backtest')
 def stage_predict(): run('predict.py','predict')
 def stage_ledger():  run('ledger.py','ledger')
 def stage_lines():
@@ -258,7 +309,7 @@ STAGES=[('sources', stage_sources, 'nflverse releases: schedule, rosters, depth 
         ('embed',   stage_embed,   'write the dataset into the claude.ai artifact page (legacy)'),
         ('audit',   stage_audit,   'independent audit -- stops the run on any failure'),
         ('check',   stage_check,   'sanity report')]
-LANES={'live': ['sources','espn','slate','roster','weather','games','context','stats','results','teams','injuries','tables','project','predict','ledger','lines','review','blindspots','props','propsarc','odds','ids','partners','site','audit'],
+LANES={'live': ['sources','espn','slate','roster','weather','games','context','stats','results','teams','injuries','tables','project','backtest','predict','ledger','lines','review','blindspots','props','propsarc','odds','ids','partners','site','audit'],
        'daily':['sources','espn','slate','roster','weather','games','context','stats','results','teams','injuries','tables','project','learn','backtest','predict','ledger','lines','review','blindspots','props','propsarc','odds','ids','partners','site','audit']}
 
 if __name__=='__main__':
