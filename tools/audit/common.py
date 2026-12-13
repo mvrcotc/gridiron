@@ -8,6 +8,7 @@ importing the pipeline that produced it -- the same code checking itself catches
   PASS
 """
 import os, json, csv, math
+from decimal import Decimal, ROUND_HALF_UP
 HERE=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.dirname(os.path.dirname(HERE))
 DATA=os.path.join(ROOT,'data'); RAW=os.path.join(DATA,'raw'); APP=os.path.join(ROOT,'app'); PIPE=os.path.join(ROOT,'pipeline')
@@ -18,6 +19,11 @@ def num(v, fb=0.0):
         return x if math.isfinite(x) else fb
     except (TypeError, ValueError):
         return fb
+
+def js_fixed(x, d=0):
+    """JavaScript's Number.prototype.toFixed(d), as a float: the exact binary value of x rounded half away from zero.
+    floor(x*10**d+0.5) is not the same thing: 1.65 is stored as 1.6499999..., which toFixed(1) shows as 1.6."""
+    return float(Decimal(float(x)).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
 
 def rows(path):
     with open(path, newline='', encoding='utf-8') as f:

@@ -4,10 +4,9 @@ tied to the nflverse schedule; the week-early ratings margin is rebuilt from eng
 a13, the only pipeline code imported), with home field, venue and rest recomputed here from the schedule."""
 import os, sys, re, json, math, statistics, subprocess, datetime
 from collections import defaultdict
-from common import num, rows, DATA, RAW, PIPE, ROOT
+from common import num, rows, js_fixed, DATA, RAW, PIPE, ROOT
 
 E2N={'LAR':'LA','WSH':'WAS'}
-def jsr(x): return int(math.floor(x+0.5))
 def sg(x): return (x>0)-(x<0)
 def t(s): return datetime.datetime.fromisoformat(str(s).replace('Z','+00:00'))
 def lnum(x,total=False):
@@ -197,21 +196,22 @@ def run(A):
         if 'Collecting' not in (C.get('text') or ''): bad.append('no lines stored, but the card does not say it is collecting')
     else:
         if W['moved']:
-            near('toward',1,jsr(pc(W)*10)/10)
+            near('toward',1,js_fixed(pc(W),1))
             if '%d of %d moves'%(W['toward'],W['moved']) not in (tl.get('toward') or [None,'',''])[2]: bad.append('tile toward should say %d of %d moves'%(W['toward'],W['moved']))
-        if W.get('pts') is not None: near('pts',1,sg(W['pts'])*jsr(abs(W['pts'])*100)/100,0.0051)
-        if bs.get('moved'): near('base',1,jsr(pc(bs)*10)/10)
+        # the tile shows the stored figure (LM3 ties that to the recompute), through toFixed(2)
+        if RB.get('pts') is not None: near('pts',1,sg(RB['pts'])*js_fixed(abs(RB['pts']),2),0.0051)
+        if bs.get('moved'): near('base',1,js_fixed(pc(bs),1))
         ao=ats(2,0)
         if ao[0]+ao[1]:
-            near('open',1,jsr(1000*ao[0]/(ao[0]+ao[1]))/10)
+            near('open',1,js_fixed(100*ao[0]/(ao[0]+ao[1]),1))
             if not (tl.get('open') or [None,'',''])[2].startswith('%d-%d'%(ao[0],ao[1])): bad.append('tile open should give the record %d-%d'%(ao[0],ao[1]))
         if len(C.get('buckets') or [])!=len(RB.get('buckets') or []): bad.append('%d disagreement rows shown, data has %d'%(len(C.get('buckets') or []),len(RB.get('buckets') or [])))
         for row,b in zip(C.get('buckets') or [],RB.get('buckets') or []):
             L=summary([x[:2] for x in X if abs(x[0])>=b['lo'] and (b['hi'] is None or abs(x[0])<b['hi'])])
-            if str(b['lo'])!=row[0] or (L['moved'] and not any(abs(v-jsr(pc(L)*10)/10)<=0.051 for v in figs(row[2]))): bad.append('bucket row %s shows "%s"'%(row[0],row[2]))
+            if str(b['lo'])!=row[0] or (L['moved'] and not any(abs(v-js_fixed(pc(L),1))<=0.051 for v in figs(row[2]))): bad.append('bucket row %s shows "%s"'%(row[0],row[2]))
         for y,txt in C.get('seasons') or []:
             L=summary(by.get(int(y),[]))
-            if L['moved'] and not any(abs(v-jsr(pc(L)*10)/10)<=0.051 for v in figs(txt)): bad.append('season chip "%s" should show %.1f%%'%(txt,pc(L)))
+            if L['moved'] and not any(abs(v-js_fixed(pc(L),1))<=0.051 for v in figs(txt)): bad.append('season chip "%s" should show %.1f%%'%(txt,pc(L)))
         lead={'early':'Too early to say','signal':'The line does move toward GridIron','reversion':'Toward GridIron, but no more than toward a guess',
               'against':'The line moves away from GridIron','none':'No sign GridIron knows where the line is going'}[want]
         if not (C.get('verdict') or '').startswith(lead): bad.append('verdict reads "%s", should open "%s"'%((C.get('verdict') or '')[:60],lead))
