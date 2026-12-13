@@ -155,6 +155,17 @@ def run(A):
     need=num(MV.get('need'),50); bs=summary(B)
     want='early' if W['moved']<need else ('signal' if W['toward']>W['away'] else 'against') if W['p']<0.05 else 'none'
     if want=='signal' and (bs['toward']/bs['moved'] if bs.get('moved') else 0.0)>=W['toward']/W['moved']: want='reversion'
+    # stale openers: ESPN's opener against the line the ledger recorded when GridIron first saw the game
+    LE=(D.get('ledger') or {}).get('entries') or {}
+    F=[(G[g]['open']['spread'],e['first']['spread'],G[g]['close']['spread']) for g,e in LE.items()
+       if g in G and (e.get('first') or {}).get('spread') is not None]
+    oc=RB.get('opencheck')
+    if F:
+        gap=statistics.mean(abs(o-f) for o,f,c in F); drift=statistics.mean(abs(f-c) for o,f,c in F); lim=num((oc or {}).get('limit'),2.0)
+        if not oc or oc.get('n')!=len(F) or abs(num(oc.get('gap'))-gap)>0.006 or abs(num(oc.get('drift'))-drift)>0.006:
+            bad.append('opener check %s, recompute n=%d gap %.2f drift %.2f'%(oc,len(F),gap,drift))
+        if len(F)>=30 and gap>lim*drift and want!='early': want='stale'
+    elif oc: bad.append('opener check %s with no ledger first lines to compare'%oc)
     if RB.get('verdict')!=want: bad.append('verdict %s, the stated rule gives %s'%(RB.get('verdict'),want))
     A.check('LM3','The rebuilt line-movement test recomputes from the stored lines and engine2\'s ratings a week before each kickoff, benchmark and verdict included',bad,len(X))
 
@@ -192,7 +203,10 @@ def run(A):
     def near(key,i,want,tol=0.051):
         got=figs((tl.get(key) or [None,'',''])[i])
         if not any(abs(v-w)<=tol for v in got for w in ([want] if not isinstance(want,list) else want)): bad.append('tile %s shows "%s", should carry %s'%(key,(tl.get(key) or [None,'',''])[i],want))
-    if not RB.get('n'):
+    if RB.get('verdict')=='stale':
+        if any(k in tl for k in ('toward','pts','base','open','close')): bad.append('openers are stale, but the card still shows the rebuilt tiles')
+        if not (C.get('verdict') or '').startswith('These openers cannot answer it'): bad.append('verdict reads "%s", should open "These openers cannot answer it"'%(C.get('verdict') or '')[:60])
+    elif not RB.get('n'):
         if 'Collecting' not in (C.get('text') or ''): bad.append('no lines stored, but the card does not say it is collecting')
     else:
         if W['moved']:
@@ -212,9 +226,10 @@ def run(A):
         for y,txt in C.get('seasons') or []:
             L=summary(by.get(int(y),[]))
             if L['moved'] and not any(abs(v-js_fixed(pc(L),1))<=0.051 for v in figs(txt)): bad.append('season chip "%s" should show %.1f%%'%(txt,pc(L)))
-        lead={'early':'Too early to say','signal':'The line does move toward GridIron','reversion':'Toward GridIron, but no more than toward a guess',
+        lead={'stale':'These openers cannot answer it','early':'Too early to say','signal':'The line does move toward GridIron','reversion':'Toward GridIron, but no more than toward a guess',
               'against':'The line moves away from GridIron','none':'No sign GridIron knows where the line is going'}[want]
         if not (C.get('verdict') or '').startswith(lead): bad.append('verdict reads "%s", should open "%s"'%((C.get('verdict') or '')[:60],lead))
+    if RB.get('n'):                     # the real-call tiles show whatever the openers are worth
         if str(rec)!=(tl.get('rpend') or [None,''])[1]: bad.append('early calls recorded tile shows %s, ledger has %d'%((tl.get('rpend') or [None,''])[1],rec))
         rs=summary(Xs)
         if rs['moved'] and '%d of %d'%(rs['toward'],rs['moved'])!=(tl.get('rspread') or [None,''])[1]: bad.append('real spreads tile shows %s, recompute %d of %d'%((tl.get('rspread') or [None,''])[1],rs['toward'],rs['moved']))

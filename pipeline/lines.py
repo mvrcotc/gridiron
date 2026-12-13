@@ -41,6 +41,8 @@ GI=os.path.join(DATA,'gi2.json'); RAW=os.path.join(DATA,'raw','espn'); STORE=os.
 SUMMARY='https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=%s'
 FIRST=2023                       # seasons from here on are fetched
 NEED=50                          # moves needed before a verdict is given
+STALE_N,STALE_X=30,2.0           # openers are judged stale on 30+ games where they sit 2x further from GridIron's first
+                                 # recorded line than that line then moves to the close (see measure)
 BUCKETS=((0,2),(2,4),(4,7),(7,None))
 ESPN2NFL={'LAR':'LA','WSH':'WAS'}
 
@@ -242,6 +244,16 @@ def measure(S,SC,E):
              err=dict(open=round(statistics.mean(e[0] for e in err),3),close=round(statistics.mean(e[1] for e in err),3),gi=round(statistics.mean(e[2] for e in err),3)) if err else None)
     rate=lambda x:x['toward']/x['moved'] if x.get('moved') else 0.0
     if R['verdict']=='signal' and rate(R['base'])>=rate(R): R['verdict']='reversion'
+    # Is ESPN's "opener" the line as it stood when the week began? Where the ledger recorded the line itself -- timestamped,
+    # the first time GridIron saw the game -- compare the two. An opener posted weeks ahead sits far from that first
+    # line, which then barely moves to the close; the rebuilt opinion, built on results such an opener had not seen,
+    # would be credited with "predicting" the move. Then the rebuilt test says nothing, and the page says so.
+    F=[(G[g]['open']['spread'],e['first']['spread'],G[g]['close']['spread']) for g,e in E.items()
+       if g in G and (e.get('first') or {}).get('spread') is not None]
+    if F:
+        gap=statistics.mean(abs(o-f) for o,f,c in F); drift=statistics.mean(abs(f-c) for o,f,c in F)
+        R['opencheck']=dict(n=len(F),gap=round(gap,2),drift=round(drift,2),limit=STALE_X)
+        if len(F)>=STALE_N and gap>STALE_X*drift and R['verdict']!='early': R['verdict']='stale'
     # real calls: the ledger's first recorded call, against the same book's close
     Xs=[]; Xt=[]; pend=0
     for gid,e in E.items():

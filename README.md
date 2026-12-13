@@ -255,6 +255,14 @@ the opener and at the close, settled on the final score. **Benchmark**: a guess 
 field alone). An opener set too far from the middle drifts back, and any opinion nearer the middle gets credit for it;
 a significant lean the benchmark matches is reported as reversion, not skill. No verdict before 50 moves.
 
+**Stale openers.** ESPN keeps whatever DraftKings first posted, and for 2026 that was weeks ahead: on 168 games where the
+ledger recorded the line itself when GridIron first saw the game, the "opener" sat 2.9 points from that line, which then
+moved only 0.6 to the close. Ratings rebuilt a week before kickoff already hold results such an opener had not seen, so
+the rebuilt test credited GridIron with "predicting" 61% of moves -- in weeks 3+ only; in weeks 1-2, where its ratings
+are last season's, 38%. `measure()` now compares the two lines on every game where both exist and, when the opener sits
+more than twice as far from GridIron's first line as that line then moves (30+ games), sets the verdict to `stale`: the
+page says the openers cannot answer the question and points to the real-call test, which is timestamped and clean.
+
 The kickoff ledger's own "line moved toward GridIron" count compares the first line GridIron saw with its *kickoff*
 call, which had already seen the news that moved the line; it stays for continuity, and the Model page says so.
 
