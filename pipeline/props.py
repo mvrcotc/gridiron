@@ -65,11 +65,14 @@ print('props scanned: %d  |  matched to a GridIron distribution: %d'%(seen,len(R
 json.dump(ROWS,open(os.path.join(HERE,'props.json'),'w'))
 import statistics as _st
 from collections import defaultdict as _dd
-_seen=set(); U=[]
+_seen=set(); _one={}
 for r in ROWS:
     k=(r['gs'],r['k'],r['line'])
     if k in _seen or D['proj'][r['gs']].get('out'): continue
-    _seen.add(k); U.append(r)
+    _seen.add(k); _one[(r['gs'],r['k'])]=r
+# one line per player per market, the one the page shows (the later one when DraftKings posts an alternate line), so
+# the average lean, the line count and the under share are taken over exactly the reads on the page
+U=list(_one.values())
 _bt=_dd(list)
 for r in U: _bt[r['k']].append(r['p'])
 LEAN={k:round(_st.mean(v),4) for k,v in _bt.items()}

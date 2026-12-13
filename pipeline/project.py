@@ -31,7 +31,8 @@ def wxmult(g):
         temp=g.get('temp') if g.get('temp') not in (None,'') else g.get('rtemp'); temp=60.0 if temp in (None,'') else float(temp)
     w=max(0.0,wind-8.0); c=max(0.0,45.0-temp)/10.0
     d={k:WXF[k]['w']*(w-CEN['w'])+WXF[k]['c']*(c-CEN['c'])+WXF[k]['dome']*(dome-CEN['dome']) for k in ('att','ypa','car','ypc')}
-    return {k:1+d[k]/LGW[k] for k in d}, dict(wind=round(wind,1),temp=round(temp),dome=bool(dome),**{'d_'+k:round(v,2) for k,v in d.items()})
+    old={'at':g['wxat']} if not dome and g.get('state')!='post' and g.get('wsus') is not None and g.get('wxat') and g['wxat']!=D.get('wxrun') else {}   # forecast kept from an earlier fetch: the page shows when (a finished game's reading is the recorded one)
+    return {k:1+d[k]/LGW[k] for k in d}, dict(wind=round(wind,1),temp=round(temp),dome=bool(dome),**old,**{'d_'+k:round(v,2) for k,v in d.items()})
 
 GCTX={}; D['wx']={}
 for g in D['games']:
@@ -40,11 +41,15 @@ for g in D['games']:
     GCTX[g['h']]=dict(opp=g['a'],spread=sp,state=g.get('state'),m=m); GCTX[g['a']]=dict(opp=g['h'],spread=-sp,state=g.get('state'),m=m)
 want=sorted({(e['g'],t) for t,v in D['depth'].items() if t in GCTX for s in ('o','d') for lst in v[s].values() for e in lst})
 
-base={}; skipped=0; rookies=0
+base={}; skipped=0; rookies=0; moved={}
 for pid,team in want:
     ctx=GCTX[team]; pos=PANEL.POS.get(pid)
     if ctx['state']=='post' or pid in base: continue
     if pos not in pm.BASE: skipped+=1; continue
+    # The newest depth chart can be days ahead of nflverse's weekly roster, which gives each player his team on the page.
+    # A player who has just changed teams waits until the two agree, rather than being projected against one team's
+    # opponent while the page lists him on another.
+    if nf((PL.get(pid) or {}).get('t'))!=nf(team): moved[pid]='%s (%s, chart %s)'%((PL.get(pid) or {}).get('n',pid),(PL.get(pid) or {}).get('t'),team); continue
     pj=pm.project_one(PANEL,pid,SEASON,WEEK,ctx['spread'],nf(ctx['opp']),pos,P)      # nflverse code: opponent adjustments are keyed LA / WAS
     if not pj or pj['tgt']+pj['car']+pj['pa']<1.5: skipped+=1; continue
     rookies+=int(not any(g['s']==SEASON-1 for g in PANEL.BY.get(pid,[])))
@@ -133,5 +138,7 @@ if QF: D['injrule']['q']=dict(seasons=QF['seasons'],reports=QF['reports'],played
          'and for lighter use when they do play; the rest of their simulations score zero.'%(QF['seasons'][0],QF['reports']))
 json.dump(D,open(os.path.join(DATA,'gi2.json'),'w'),separators=(',',':'))
 fp=hashlib.md5(json.dumps(PROJ,sort_keys=True).encode()).hexdigest()[:12]
+moved=sorted(v for p,v in moved.items() if p not in base)
+if moved: print('not projected until the weekly roster shows the move: '+', '.join(moved))
 print('projected %d players for %d week %d (%d ruled out, %d skipped, %d with no games last season); history: this season + last season x%g (player weights version %d); injury fallout on %d teams; fingerprint %s'%(
     len(PROJ),SEASON,WEEK,sum(1 for v in PROJ.values() if v.get('out')),skipped,rookies,P['prev_weight'],PV['v'],len(OUTREC),fp))

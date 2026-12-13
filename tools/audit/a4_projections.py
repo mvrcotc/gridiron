@@ -1,8 +1,9 @@
 """Player projections: distribution integrity, stat definitions, and the weather / injury passes."""
-import os, re, json, hashlib
+import os, re, json, hashlib, datetime
 from common import num, rows, DATA, PIPE, APP, nfl, roster_rows
 
 OUT={'O','IR','D','PUP','NFI','SUSP'}
+WXAGE=6     # hours: a sustained-wind forecast older than this at kickoff (or now, if sooner) is flagged under P9b
 QS=[2,5,10,20,25,30,40,50,60,70,75,80,85,90,95,98]
 
 def run(A):
@@ -91,7 +92,8 @@ def run(A):
             temp=60.0 if temp in (None,'') else num(temp)
         w=max(0.0,wind-8.0); c=max(0.0,45.0-temp)/10.0
         return {k:1+(F[k]['w']*(w-CEN['w'])+F[k]['c']*(c-CEN['c'])+F[k]['dome']*(dome-CEN['dome']))/LG[k] for k in ('att','ypa','car','ypc')}
-    bad=[]
+    bad=[]; kept=[]; now=datetime.datetime.now(datetime.timezone.utc)
+    at=lambda s: datetime.datetime.strptime(s,'%Y-%m-%dT%H:%MZ').replace(tzinfo=datetime.timezone.utc)
     for g in D['games']:
         s=(D.get('wx') or {}).get(g['id'])
         if not s: bad.append('%s@%s has no weather record'%(g['a'],g['h'])); continue
@@ -100,9 +102,22 @@ def run(A):
         if err>0.002:
             bad.append('%s@%s multipliers %s, sustained-wind recompute %s%s'%(g['a'],g['h'],s['m'],
                 {k:round(v,4) for k,v in want.items()},'  <- matches GUSTS' if gerr<0.002 else ''))
-        if not g.get('indoor') and g.get('wsus') is None and g.get('state')!='post':
-            bad.append('%s@%s outdoor with no sustained wind reading'%(g['a'],g['h']))
-    A.check('P9','Weather multipliers recompute from sustained wind (not gusts) for every game',bad,len(D['games']))
+        if g.get('indoor') or g.get('state')=='post': continue
+        # The reading must exist and, when it says which kickoff hour it is for, be for this one; one kept from an earlier
+        # fetch must have its fetch time shown on the page. Age alone does not block publishing -- an Open-Meteo outage
+        # should not stop scores and injuries going out -- but a reading of unknown age, or older than WXAGE hours at
+        # kickoff (or now, until kickoff), is listed under P9b.
+        kick=datetime.datetime.fromisoformat(g['date'].replace('Z','+00:00')); hr=kick.strftime('%Y-%m-%dT%H:00')
+        if g.get('wsus') is None: bad.append('%s@%s outdoor with no sustained wind reading'%(g['a'],g['h'])); continue
+        if not g.get('wxat'): kept.append('%s@%s %.1f mph of unknown age (no fetch time recorded)'%(g['a'],g['h'],g['wsus'])); continue
+        if g.get('wxk')!=hr: bad.append('%s@%s sustained wind is for %s, kickoff is %s'%(g['a'],g['h'],g.get('wxk'),hr)); continue
+        age=(min(now,kick)-at(g['wxat'])).total_seconds()/3600
+        if g['wxat']!=D.get('wxrun'):
+            kept.append('%s@%s %.1f mph fetched %s, %.0f hours before %s%s'%(g['a'],g['h'],g['wsus'],g['wxat'],age,'kickoff' if kick<now else 'now',
+                        ' -- older than %d hours'%WXAGE if age>WXAGE else ''))
+            if s.get('at')!=g['wxat']: bad.append('%s@%s sustained wind kept from %s but the page is not told (wx.at=%s)'%(g['a'],g['h'],g['wxat'],s.get('at')))
+    A.check('P9','Weather multipliers recompute from sustained wind (not gusts) for every outdoor game, from a reading for its kickoff hour',bad,len(D['games']))
+    if kept: A.warn('P9b','Sustained wind not fetched by this build (Open-Meteo unreachable): kept from an earlier fetch, its age shown on the page where known',kept,len(kept))
 
     # ---- injury pass: recovered volume never exceeds the measured absorption rate ----
     CPL=json.load(open(os.path.join(PIPE,'champion_players.json'))); PP=next(v for v in CPL['versions'] if v['v']==CPL['current'])['params']

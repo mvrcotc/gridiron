@@ -411,7 +411,7 @@ function predBlock(g){
     var pc=(num(wxg.m.att)*num(wxg.m.ypa)-1)*100;
     if(Math.abs(pc)>=1.5)
       rows+='<div class="wf info"><span class="wk">Conditions, on passing yardage</span><span class="wd">'+
-        esc(wxg.dome?'indoors \u2014 no wind or cold':num(wxg.wind).toFixed(0)+' mph sustained wind'+(num(wxg.temp)<=40?', '+num(wxg.temp).toFixed(0)+'\u00b0F':''))+
+        esc(wxg.dome?'indoors \u2014 no wind or cold':num(wxg.wind).toFixed(0)+' mph sustained wind'+wxOld(wxg)+(num(wxg.temp)<=40?', '+num(wxg.temp).toFixed(0)+'\u00b0F':''))+
         ' \u00b7 in every player projection below; not added to the game total</span>'+
         '<span class="wv '+(pc>0?'up':'dn')+'">'+(pc>0?'+':'\u2212')+Math.abs(pc).toFixed(1)+'%</span></div>';
   }
@@ -1481,8 +1481,9 @@ function wxWhy(){
   var b=[];
   if(num(w.wind)>=9) b.push(num(w.wind).toFixed(0)+' mph sustained wind');
   if(num(w.temp)<=40) b.push(num(w.temp).toFixed(0)+'\u00B0F');
-  return b.length ? b.join(', ') : 'mild conditions, small positive';
+  return (b.length ? b.join(', ') : 'mild conditions, small positive')+wxOld(w);
 }
+function wxOld(w){ return w&&w.at ? ' (forecast fetched '+ago(w.at)+')' : ''; }   // a wind reading kept from an earlier build
 function PROPS(id){ var P=D.props; return (P&&P.by&&P.by[id])||null; }
 function asOf(){
   var f=D.props&&D.props.fetched; if(!f) return '';

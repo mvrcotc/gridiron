@@ -401,9 +401,14 @@ def run(A):
         if share:
             rest=[g for g in pre if g['id']!=share[0]['id']]
             fin=[share[0],rest[0]]; boxes={share[0]['id']:FXB,rest[0]['id']:FXB}; pre=rest[1:]
-    if not fin or not pre or not D.get('espn'):
+    if not D.get('espn'):
         A.check('U8','A game in progress shows its live score, clock and box-score lines exactly',
-                ['cannot build the fixture: need a finished game with a saved box score, a scheduled game and the ESPN id map']); return
+                ['the data has no ESPN athlete id map, so the page cannot attach a live box-score line to any player']); return
+    if not fin or not pre:
+        # nothing on this slate to stage (e.g. week 11 of 2026: no game final yet, NE and SEA both on bye): untestable, not wrong
+        A.warn('U8','A game in progress could not be staged this run, so live rendering (U8, U9) is not tested',
+               ['need a finished game with a saved ESPN box score (or a scheduled NE or SEA game for the saved final) and a scheduled game; '
+                'slate has %d finished with a box score, %d scheduled'%(len(fin),len(pre))]); return
     tg,pg=fin[0],pre[0]; tg2=fin[1] if len(fin)>1 else None
     sb=json.load(open(os.path.join(RAWE,'sb2.json')))
     for e in sb['events']:
@@ -472,12 +477,26 @@ def run(A):
         c=card[0]
         if not c['score'] or 'LIVE' not in c['score'] or nums(c['score'])[:2]!=[17.0,7.0]: bad.append('live card score shows %r, fixture is LIVE 17-7'%c['score'])
         if '8:42 - 3rd' not in (c['meta'] or ''): bad.append('live card does not show the clock: %r'%c['meta'])
+        # a player in the box score with no line to show (only returns, a recovered fumble...) keeps the row's matchup text,
+        # "vs <defender> <slot>": pairs rebuilt from the depth chart -- WR1/WR2 on the outside corners, WR3 on the nickel,
+        # TE1 on the first safety, RB1 on the inside linebacker
+        VS={}
+        for off,dfn in ((tg['h'],tg['a']),(tg['a'],tg['h'])):
+            o=(D['depth'].get(off) or {}).get('o') or {}; d=(D['depth'].get(dfn) or {}).get('d') or {}
+            wr=o.get('WR') or []; cb=d.get('CB') or []; lb=d.get('LB') or []
+            for op,dp in (list(zip(wr[:2],[x for x in cb if x.get('p')!='NB'][:2]))+list(zip(wr[2:3],[x for x in cb if x.get('p')=='NB'][:1]))+
+                          list(zip((o.get('TE') or [])[:1],(d.get('S') or [])[:1]))+
+                          list(zip((o.get('RB') or [])[:1],([x for x in lb if x.get('p') in ('MLB','LILB','RILB')] or lb)[:1]))):
+                P=D['players'].get(dp['g']) or {}
+                VS[op['g']]=' '.join(('vs %s %s'%(P.get('n','—'),dp.get('p') or P.get('p') or '')).split())
         matched=0
         for row in c['rows']:
             e=want.get(row['oid'])
-            if not e: continue
-            matched+=1; nm=D['players'].get(row['oid'],{}).get('n',row['oid'])
-            if row['n2']!=sline(e): bad.append('%s live line %r, ESPN box score gives %r'%(nm,row['n2'],sline(e)))
+            if e is None: continue
+            nm=D['players'].get(row['oid'],{}).get('n',row['oid']); ln=sline(e); matched+=bool(ln)
+            if ln and row['n2']!=ln: bad.append('%s live line %r, ESPN box score gives %r'%(nm,row['n2'],ln))
+            if not ln and row['n2']!=VS.get(row['oid']):
+                bad.append('%s live line %r; ESPN box score has no stat line for him, so the row keeps its matchup %r'%(nm,row['n2'],VS.get(row['oid'])))
             if row['act'] is None or abs(float(row['act'])-ppr(e))>0.051: bad.append('%s live points %r, ESPN box score gives %.1f'%(nm,row['act'],ppr(e)))
         if matched<3: bad.append('only %d matchup rows matched box-score players, so the live-line test is not meaningful'%matched)
     side=[x for x in RL['sidebar'] if D['games'][x['gi']]['id']==tg['id']]
