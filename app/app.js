@@ -2026,29 +2026,38 @@ function movesCard(){
     'Opening and closing lines are '+esc(M.book||'one book')+'\u2019s own, from ESPN, so a move is the book changing its price. GridIron\u2019s opinion here is rebuilt from the ratings it had '+
     esc(M.lag||'a week')+' before kickoff, plus home field, venue and rest: when the book posted its opener is not recorded, and that lag keeps GridIron from being credited with results the opener had not seen.</p>';
   if(!R.n) return h+'<div class="verdict">Collecting. No finished game\u2019s opening line is stored yet; the daily refresh fetches them in batches, newest first, back to '+esc(M.first)+'.</div></div>';
-  h+='<div class="ttiles">'+
-    tile('toward','Moved toward GridIron',share(R),R.toward+' of '+R.moved+' moves \u00b7 a coin flip is 50%')+
-    tile('pts','Average move its way',pts2(R.pts),'per game it disagreed with the opener')+
-    tile('base','Team-blind guess',share(B),'home field only \u00b7 the bar to clear')+
-    tile('open','Its side at the opener',pct(R.ats_open),rec(R.ats_open)+' on the final score \u00b7 break-even 52.4%')+
-    tile('close','Same side at the close',pct(R.ats_close),rec(R.ats_close)+' on the final score')+
-  '</div>';
-  h+='<h4 class="fh">By how far GridIron disagreed with the opener</h4><div class="ftab">';
-  (R.buckets||[]).forEach(function(b){
-    h+='<div class="frow" data-b="'+b.lo+'"><span class="fk">'+(b.hi==null?b.lo+'+ pts':b.lo+'\u2013'+b.hi+' pts')+'<small>'+plural(b.n,'game')+'</small></span>'+
-      '<span class="fv">'+share(b)+'</span><span class="fs">'+(b.moved?b.toward+' of '+b.moved+' moves went its way, '+pts2(b.pts)+' a game on average':'no line moved')+'</span></div>';
-  });
-  h+='</div><div class="bs-yrs">'+Object.keys(R.seasons||{}).sort().map(function(y){ var x=R.seasons[y], r=x.moved?x.toward/x.moved:0.5;
-    return '<span data-s="'+y+'" class="'+(r>0.5?'up':r<0.5?'dn':'')+'">'+y+' '+share(x)+' of '+x.moved+'</span>'; }).join('')+'</div>';
-  var VD={early:'<b>Too early to say.</b> '+R.moved+' line moves so far; a verdict waits for '+M.need+', because until then the share can swing on chance alone.',
-    signal:'<b>The line does move toward GridIron.</b> '+share(R)+' of '+R.moved+' moves went its way ('+pv(R.p)+'), more than the '+share(B)+' that went toward a guess knowing nothing about the teams.',
-    reversion:'<b>Toward GridIron, but no more than toward a guess.</b> '+share(R)+' of moves went its way and '+share(B)+' toward a guess that knows nothing about the teams: openers set too far out drifting back, not something GridIron knows.',
-    against:'<b>The line moves away from GridIron.</b> Only '+share(R)+' of '+R.moved+' moves went its way ('+pv(R.p)+'): what the market learns after the open points the other way.',
-    none:'<b>No sign GridIron knows where the line is going.</b> '+share(R)+' of '+R.moved+' moves went its way, within what chance gives ('+pv(R.p)+').'};
-  h+='<div class="verdict'+(R.verdict==='signal'?' ok':'')+'">'+(VD[R.verdict]||'')+
-    (R.slope!=null?' For each point GridIron disagrees with the opener, the line moves '+pts2(R.slope)+' its way by kickoff (\u00b1'+num(2*R.se).toFixed(2)+').':'')+
-    (pct(R.ats_open)!=='\u2014'?' Taken at the opener, GridIron\u2019s side went '+rec(R.ats_open)+' ('+pct(R.ats_open)+') on the final score; at the close, '+rec(R.ats_close)+' ('+pct(R.ats_close)+'). 52.4% is break-even after the vig.':'')+
-    (R.err?' The opener misses the final margin by '+num(R.err.open).toFixed(2)+' points on average, the close by '+num(R.err.close).toFixed(2)+', GridIron a week early by '+num(R.err.gi).toFixed(2)+'.':'')+'</div>';
+  if(R.verdict==='stale'){
+    var OC=R.opencheck||{};
+    h+='<div class="verdict"><b>These openers cannot answer it.</b> ESPN\u2019s \u201copening\u201d lines were posted well before each week: on '+num(OC.n)+
+      ' games where GridIron recorded the line itself, the opener sat '+num(OC.gap).toFixed(2)+' points from it on average, and that line then moved only '+
+      num(OC.drift).toFixed(2)+' to the close. Ratings rebuilt a week before kickoff already hold results such an opener had not seen, so they would be '+
+      'credited with \u201cpredicting\u201d the move \u2014 '+share(R)+' of '+R.moved+' moves went their way, which is not evidence. The clean test is '+
+      'GridIron\u2019s real calls below'+(RS.moved?': '+RS.toward+' of '+RS.moved+' moves went its way ('+pv(RS.p)+')':'')+'.</div>';
+  } else {
+    h+='<div class="ttiles">'+
+      tile('toward','Moved toward GridIron',share(R),R.toward+' of '+R.moved+' moves \u00b7 a coin flip is 50%')+
+      tile('pts','Average move its way',pts2(R.pts),'per game it disagreed with the opener')+
+      tile('base','Team-blind guess',share(B),'home field only \u00b7 the bar to clear')+
+      tile('open','Its side at the opener',pct(R.ats_open),rec(R.ats_open)+' on the final score \u00b7 break-even 52.4%')+
+      tile('close','Same side at the close',pct(R.ats_close),rec(R.ats_close)+' on the final score')+
+    '</div>';
+    h+='<h4 class="fh">By how far GridIron disagreed with the opener</h4><div class="ftab">';
+    (R.buckets||[]).forEach(function(b){
+      h+='<div class="frow" data-b="'+b.lo+'"><span class="fk">'+(b.hi==null?b.lo+'+ pts':b.lo+'\u2013'+b.hi+' pts')+'<small>'+plural(b.n,'game')+'</small></span>'+
+        '<span class="fv">'+share(b)+'</span><span class="fs">'+(b.moved?b.toward+' of '+b.moved+' moves went its way, '+pts2(b.pts)+' a game on average':'no line moved')+'</span></div>';
+    });
+    h+='</div><div class="bs-yrs">'+Object.keys(R.seasons||{}).sort().map(function(y){ var x=R.seasons[y], r=x.moved?x.toward/x.moved:0.5;
+      return '<span data-s="'+y+'" class="'+(r>0.5?'up':r<0.5?'dn':'')+'">'+y+' '+share(x)+' of '+x.moved+'</span>'; }).join('')+'</div>';
+    var VD={early:'<b>Too early to say.</b> '+R.moved+' line moves so far; a verdict waits for '+M.need+', because until then the share can swing on chance alone.',
+      signal:'<b>The line does move toward GridIron.</b> '+share(R)+' of '+R.moved+' moves went its way ('+pv(R.p)+'), more than the '+share(B)+' that went toward a guess knowing nothing about the teams.',
+      reversion:'<b>Toward GridIron, but no more than toward a guess.</b> '+share(R)+' of moves went its way and '+share(B)+' toward a guess that knows nothing about the teams: openers set too far out drifting back, not something GridIron knows.',
+      against:'<b>The line moves away from GridIron.</b> Only '+share(R)+' of '+R.moved+' moves went its way ('+pv(R.p)+'): what the market learns after the open points the other way.',
+      none:'<b>No sign GridIron knows where the line is going.</b> '+share(R)+' of '+R.moved+' moves went its way, within what chance gives ('+pv(R.p)+').'};
+    h+='<div class="verdict'+(R.verdict==='signal'?' ok':'')+'">'+(VD[R.verdict]||'')+
+      (R.slope!=null?' For each point GridIron disagrees with the opener, the line moves '+pts2(R.slope)+' its way by kickoff (\u00b1'+num(2*R.se).toFixed(2)+').':'')+
+      (pct(R.ats_open)!=='\u2014'?' Taken at the opener, GridIron\u2019s side went '+rec(R.ats_open)+' ('+pct(R.ats_open)+') on the final score; at the close, '+rec(R.ats_close)+' ('+pct(R.ats_close)+'). 52.4% is break-even after the vig.':'')+
+      (R.err?' The opener misses the final margin by '+num(R.err.open).toFixed(2)+' points on average, the close by '+num(R.err.close).toFixed(2)+', GridIron a week early by '+num(R.err.gi).toFixed(2)+'.':'')+'</div>';
+  }
   h+='<h4 class="fh">Real calls, recorded at the time</h4><p class="sub3">From now on each game keeps GridIron\u2019s first call made beside a line, with that line, before kickoff. '+
     'Scored against the same book\u2019s close, it needs no rebuilding and no lag \u2014 but it starts empty and fills a week at a time.</p><div class="ttiles">'+
     tile('rspread','Spreads moved its way',RS.moved?RS.toward+' of '+RS.moved:'\u2014',RS.moved?share(RS)+' \u00b7 '+pts2(RS.pts)+' a game':'none settled yet')+
