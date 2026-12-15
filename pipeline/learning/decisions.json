@@ -3312,5 +3312,433 @@
   "size": "big",
   "summary": "Game script ×1 → ×0: expected PPR points error 4.582 → 4.578; 97.6% confidence after correcting for 10 ideas tested (need 95%); better in 3 of 4 seasons with 500+ player-weeks",
   "proposal": "R2026-13:players:pl_script"
+ },
+ "R2026-14:live:live_market": {
+  "review": "R2026-14",
+  "cutoff": [
+   2026,
+   14
+  ],
+  "model": "live",
+  "category": "live_market",
+  "name": "Betting line in the live margin",
+  "what": "how much of the pregame margin the live model starts from is the betting line before kickoff rather than GridIron's own number (a switch: off until approved)",
+  "metric": "logloss",
+  "variant": "full",
+  "title": "Betting line in the live margin off (GridIron's own margin) → betting line 100%, GridIron 0%",
+  "from_params": {
+   "margin": {
+    "a_ep": 0.6333,
+    "b_prior": 1.1364,
+    "c_frac": -0.6509,
+    "sigma": 13.5,
+    "eps": 2.3
+   }
+  },
+  "to_params": {
+   "margin": {
+    "a_ep": 0.6333,
+    "b_prior": 1.1364,
+    "c_frac": -0.6509,
+    "sigma": 13.5,
+    "eps": 2.3,
+    "w_market": 1.0
+   }
+  },
+  "steps": 4.0,
+  "onoff": true,
+  "turns": "on",
+  "n": 1010,
+  "plays": 173464,
+  "base": 0.46297,
+  "cand": 0.45287,
+  "delta": 0.0101,
+  "se": 0.002214,
+  "p": 0.0005,
+  "blocks": [
+   {
+    "season": 2023,
+    "n": 272,
+    "base": 0.46501,
+    "cand": 0.45042
+   },
+   {
+    "season": 2024,
+    "n": 272,
+    "base": 0.43359,
+    "cand": 0.42423
+   },
+   {
+    "season": 2025,
+    "n": 272,
+    "base": 0.47879,
+    "cand": 0.47186
+   },
+   {
+    "season": 2026,
+    "n": 194,
+    "base": 0.47972,
+    "cand": 0.47051
+   }
+  ],
+  "sec": {
+   "logloss": [
+    0.46297053408558536,
+    0.4528655723092403
+   ],
+   "brier": [
+    0.1543696856395205,
+    0.15011224893556366
+   ],
+   "final_margin": [
+    6.891915314195673,
+    6.742919007068649
+   ],
+   "final_total": [
+    7.324204292453135,
+    7.324204292453135
+   ]
+  },
+  "tuned_spread": 0.01,
+  "p_adj": 0.004,
+  "checks": [
+   {
+    "id": "enough",
+    "ok": true,
+    "text": "1010 games it never saw (need 500)"
+   },
+   {
+    "id": "better",
+    "ok": true,
+    "text": "win-probability log loss 0.4630 → 0.4529"
+   },
+   {
+    "id": "significant",
+    "ok": true,
+    "text": "99.6% confidence after correcting for 8 ideas tested (need 95%)"
+   },
+   {
+    "id": "consistent",
+    "ok": true,
+    "text": "better in 4 of 4 seasons with 48+ games"
+   },
+   {
+    "id": "no_damage",
+    "ok": true,
+    "text": "no other measure worse beyond tolerance"
+   },
+   {
+    "id": "confirmed",
+    "ok": true,
+    "text": "passed in two reviews with new games in between"
+   }
+  ],
+  "pros": [
+   {
+    "text": "Lower win-probability log loss on 1010 games it never saw: 0.4630 → 0.4529",
+    "pts": 4.0
+   },
+   {
+    "text": "Better in 4 seasons, more than the 3 required",
+    "pts": 0.5
+   },
+   {
+    "text": "Also improves win-probability Brier score (0.1544 → 0.1501)",
+    "pts": 0.5
+   },
+   {
+    "text": "Also improves final-margin error (6.892 → 6.743)",
+    "pts": 0.5
+   }
+  ],
+  "cons": [
+   {
+    "text": "Adds a factor the model did not use before",
+    "pts": 1.0
+   },
+   {
+    "text": "Moves the weight 4.0 steps",
+    "pts": 2.0
+   }
+  ],
+  "net": 2.5,
+  "status": "proposed",
+  "size": "big",
+  "summary": "Betting line in the live margin off (GridIron's own margin) → betting line 100%, GridIron 0%: win-probability log loss 0.4630 → 0.4529; 99.6% confidence after correcting for 8 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
+  "proposal": "R2026-14:live:live_market"
+ },
+ "R2026-14:live:live_market_total": {
+  "review": "R2026-14",
+  "cutoff": [
+   2026,
+   14
+  ],
+  "model": "live",
+  "category": "live_market_total",
+  "name": "Betting total in the live total",
+  "what": "how much of the pregame total the live projection starts from is the betting total before kickoff rather than GridIron's own (a switch: off until approved)",
+  "metric": "final_total",
+  "variant": "full",
+  "title": "Betting total in the live total off (GridIron's own total) → betting line 100%, GridIron 0%",
+  "from_params": {
+   "total": {
+    "t_prior": 0.8026,
+    "t_frac": 9.3898,
+    "t_ep": 0.6842
+   }
+  },
+  "to_params": {
+   "total": {
+    "t_prior": 0.8026,
+    "t_frac": 9.3898,
+    "t_ep": 0.6842,
+    "w_market": 1.0
+   }
+  },
+  "steps": 4.0,
+  "onoff": true,
+  "turns": "on",
+  "n": 1010,
+  "plays": 173821,
+  "base": 7.3242,
+  "cand": 7.2025,
+  "delta": 0.1217,
+  "se": 0.027937,
+  "p": 0.0005,
+  "blocks": [
+   {
+    "season": 2023,
+    "n": 272,
+    "base": 7.21156,
+    "cand": 7.1263
+   },
+   {
+    "season": 2024,
+    "n": 272,
+    "base": 7.09943,
+    "cand": 7.00065
+   },
+   {
+    "season": 2025,
+    "n": 272,
+    "base": 7.37656,
+    "cand": 7.29758
+   },
+   {
+    "season": 2026,
+    "n": 194,
+    "base": 7.72625,
+    "cand": 7.46214
+   }
+  ],
+  "sec": {
+   "logloss": [
+    0.46297053408558536,
+    0.46297053408558536
+   ],
+   "brier": [
+    0.1543696856395205,
+    0.1543696856395205
+   ],
+   "final_margin": [
+    6.891915314195673,
+    6.891915314195673
+   ],
+   "final_total": [
+    7.324204292453135,
+    7.2025046877347005
+   ]
+  },
+  "tuned_spread": 0.0,
+  "p_adj": 0.004,
+  "checks": [
+   {
+    "id": "enough",
+    "ok": true,
+    "text": "1010 games it never saw (need 500)"
+   },
+   {
+    "id": "better",
+    "ok": true,
+    "text": "final-total error 7.324 → 7.202"
+   },
+   {
+    "id": "significant",
+    "ok": true,
+    "text": "99.6% confidence after correcting for 8 ideas tested (need 95%)"
+   },
+   {
+    "id": "consistent",
+    "ok": true,
+    "text": "better in 4 of 4 seasons with 48+ games"
+   },
+   {
+    "id": "no_damage",
+    "ok": true,
+    "text": "no other measure worse beyond tolerance"
+   },
+   {
+    "id": "confirmed",
+    "ok": true,
+    "text": "passed in two reviews with new games in between"
+   }
+  ],
+  "pros": [
+   {
+    "text": "Lower final-total error on 1010 games it never saw: 7.324 → 7.202",
+    "pts": 4.0
+   },
+   {
+    "text": "Better in 4 seasons, more than the 3 required",
+    "pts": 0.5
+   }
+  ],
+  "cons": [
+   {
+    "text": "Adds a factor the model did not use before",
+    "pts": 1.0
+   },
+   {
+    "text": "Moves the weight 4.0 steps",
+    "pts": 2.0
+   }
+  ],
+  "net": 1.5,
+  "status": "proposed",
+  "size": "big",
+  "summary": "Betting total in the live total off (GridIron's own total) → betting line 100%, GridIron 0%: final-total error 7.324 → 7.202; 99.6% confidence after correcting for 8 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
+  "proposal": "R2026-14:live:live_market_total"
+ },
+ "R2026-14:players:pl_script": {
+  "review": "R2026-14",
+  "cutoff": [
+   2026,
+   14
+  ],
+  "model": "players",
+  "category": "pl_script",
+  "name": "Game script",
+  "what": "how strongly the point spread shifts a team between passing and running",
+  "metric": "pts",
+  "from_params": {
+   "script_scale": 1.0
+  },
+  "variant": "full",
+  "title": "Game script ×1 → ×0",
+  "to_params": {
+   "script_scale": 0.0
+  },
+  "steps": 2.0,
+  "onoff": true,
+  "turns": "off",
+  "n": 16797,
+  "base": 4.5795,
+  "cand": 4.5756,
+  "delta": 0.0039,
+  "se": 0.00164,
+  "p": 0.005,
+  "blocks": [
+   {
+    "season": 2023,
+    "n": 4573,
+    "base": 4.4964,
+    "cand": 4.4968
+   },
+   {
+    "season": 2024,
+    "n": 4487,
+    "base": 4.6514,
+    "cand": 4.6511
+   },
+   {
+    "season": 2025,
+    "n": 4546,
+    "base": 4.5471,
+    "cand": 4.5382
+   },
+   {
+    "season": 2026,
+    "n": 3191,
+    "base": 4.6436,
+    "cand": 4.6355
+   }
+  ],
+  "sec": {
+   "pts": [
+    4.579471979294444,
+    4.575586985222207
+   ],
+   "rec": [
+    1.3453843013935556,
+    1.3445755175512901
+   ],
+   "yds": [
+    22.231923306374874,
+    22.231992869639278
+   ]
+  },
+  "tuned_spread": 0.0,
+  "p_adj": 0.03,
+  "checks": [
+   {
+    "id": "enough",
+    "ok": true,
+    "text": "16797 player-weeks it never saw (need 2000)"
+   },
+   {
+    "id": "better",
+    "ok": true,
+    "text": "expected PPR points error 4.580 → 4.576"
+   },
+   {
+    "id": "significant",
+    "ok": true,
+    "text": "97.0% confidence after correcting for 10 ideas tested (need 95%)"
+   },
+   {
+    "id": "consistent",
+    "ok": true,
+    "text": "better in 3 of 4 seasons with 500+ player-weeks"
+   },
+   {
+    "id": "no_damage",
+    "ok": true,
+    "text": "no other measure worse beyond tolerance"
+   },
+   {
+    "id": "confirmed",
+    "ok": true,
+    "text": "passed in two reviews with new games in between"
+   }
+  ],
+  "pros": [
+   {
+    "text": "Lower expected PPR points error on 16797 player-weeks it never saw: 4.580 → 4.576",
+    "pts": 2.38
+   },
+   {
+    "text": "Simpler: removes a factor",
+    "pts": 0.5
+   }
+  ],
+  "cons": [
+   {
+    "text": "Moves the weight 2.0 steps",
+    "pts": 1.0
+   },
+   {
+    "text": "Worse in 1 season",
+    "pts": 0.5
+   },
+   {
+    "text": "Evidence only just clears the bar",
+    "pts": 0.5
+   }
+  ],
+  "net": 0.88,
+  "status": "proposed",
+  "size": "big",
+  "summary": "Game script ×1 → ×0: expected PPR points error 4.580 → 4.576; 97.0% confidence after correcting for 10 ideas tested (need 95%); better in 3 of 4 seasons with 500+ player-weeks",
+  "proposal": "R2026-14:players:pl_script"
  }
 }

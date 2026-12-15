@@ -1,44 +1,44 @@
 {
- "updated": "2026-12-14T00:52:57Z",
+ "updated": "2026-12-15T06:30:35Z",
  "record": {
-  "frozen": 180,
-  "settled": 180,
+  "frozen": 182,
+  "settled": 182,
   "pending": 0,
   "missed": 26,
-  "gm": 10.21,
-  "vm": 9.69,
-  "gt": 10.81,
-  "vt": 10.23,
+  "gm": 10.15,
+  "vm": 9.66,
+  "gt": 10.89,
+  "vt": 10.26,
   "ats": [
-   80,
+   82,
    89,
    3
   ],
   "ou": [
    88,
-   90,
+   92,
    0
   ],
   "su": [
-   121,
+   123,
    58
   ],
   "fav": [
-   123,
+   125,
    56,
    0
   ],
-  "brier": 0.217,
-  "brier_n": 179,
+  "brier": 0.2157,
+  "brier_n": 181,
   "clv": {
-   "n": 90,
+   "n": 91,
    "toward": 54,
-   "pts": 0.36
+   "pts": 0.34
   },
   "clv_total": {
-   "n": 90,
+   "n": 91,
    "toward": 44,
-   "pts": -0.1
+   "pts": -0.11
   }
  },
  "entries": {
@@ -10254,7 +10254,7 @@
   },
   "401873122": {
    "id": "401873122",
-   "frozen": false,
+   "frozen": true,
    "a": "BUF",
    "h": "GB",
    "kickoff": "2026-12-14T01:20Z",
@@ -10294,19 +10294,30 @@
     "pa": 25.0
    },
    "season": 2026,
-   "week": 14
+   "week": 14,
+   "frozen_at": "2026-12-14T06:09:55Z",
+   "final": {
+    "a": 40,
+    "h": 37,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": 2.5,
+    "ou": 51.5,
+    "src": "nflverse"
+   }
   },
   "401873123": {
    "id": "401873123",
-   "frozen": false,
+   "frozen": true,
    "a": "PIT",
    "h": "JAX",
    "kickoff": "2026-12-15T01:15Z",
    "last": {
-    "at": "2026-12-14T00:52:57Z",
-    "spread": -6.5,
+    "at": "2026-12-14T10:58:12Z",
+    "spread": -6.0,
     "ou": 37.5,
-    "det": "JAX -6.5"
+    "det": "JAX -6"
    },
    "first": {
     "at": "2026-12-13T04:03:28Z",
@@ -10315,7 +10326,7 @@
     "det": "JAX -6.5"
    },
    "call": {
-    "at": "2026-12-14T00:52:57Z",
+    "at": "2026-12-14T10:58:12Z",
     "v": {
      "pregame": 1,
      "live": 1,
@@ -10325,8 +10336,8 @@
     "tot": 42.5,
     "wp": 76,
     "ph": 25.1,
-    "pa": 17.4,
-    "bsp": -6.5,
+    "pa": 17.5,
+    "bsp": -6.0,
     "btot": 38.0
    },
    "source": "refresh",
@@ -10338,7 +10349,18 @@
     "pa": 17.4
    },
    "season": 2026,
-   "week": 14
+   "week": 14,
+   "frozen_at": "2026-12-15T06:30:35Z",
+   "final": {
+    "a": 9,
+    "h": 27,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -5.5,
+    "ou": 37.5,
+    "src": "nflverse"
+   }
   }
  },
  "note": "Each call is the last GridIron prediction recorded before kickoff; the first line is the first one GridIron saw, not necessarily the opening line; the entry is GridIron's first call made beside a line, kept for good. Closing lines and scores come from nflverse."
