@@ -1,4 +1,4 @@
-{"updated":"2026-12-16T04:15:43Z","note":"Opening and closing lines from ESPN game summaries, one book per game (spread is the home spread: negative when the home team is favoured). A stored game is never rewritten. \"none\" lists games whose summary carried no usable line, so they are not fetched again.",
+{"updated":"2026-12-16T19:24:45Z","note":"Opening and closing lines from ESPN game summaries, one book per game (spread is the home spread: negative when the home team is favoured). A stored game is never rewritten. \"none\" lists games whose summary carried no usable line, so they are not fetched again.",
 "games":{
  "401873109":{"a":"MIN","at":"2026-12-13T04:03:29Z","book":"DraftKings","close":{"ou":39.5,"spread":4.5},"h":"NE","open":{"ou":43.5,"spread":-4.5},"s":2026,"src":"slate","w":14},
  "401873110":{"a":"ATL","at":"2026-12-14T00:52:58Z","book":"Draft Kings","close":{"ou":37.5,"spread":-3.0},"h":"CLE","open":{"ou":40.5,"spread":-1.5},"s":2026,"src":"slate","w":14},
