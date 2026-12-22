@@ -1,44 +1,44 @@
 {
- "updated": "2026-12-21T18:54:33Z",
+ "updated": "2026-12-22T16:38:57Z",
  "record": {
-  "frozen": 197,
-  "settled": 197,
+  "frozen": 198,
+  "settled": 198,
   "pending": 0,
   "missed": 26,
-  "gm": 9.98,
-  "vm": 9.54,
-  "gt": 10.72,
-  "vt": 10.05,
+  "gm": 9.99,
+  "vm": 9.56,
+  "gt": 10.67,
+  "vt": 10.03,
   "ats": [
-   89,
+   90,
    97,
    3
   ],
   "ou": [
-   92,
+   93,
    103,
    0
   ],
   "su": [
    134,
-   61
+   62
   ],
   "fav": [
    134,
-   61,
+   62,
    0
   ],
-  "brier": 0.2134,
-  "brier_n": 195,
+  "brier": 0.2154,
+  "brier_n": 196,
   "clv": {
    "n": 95,
    "toward": 57,
    "pts": 0.35
   },
   "clv_total": {
-   "n": 102,
+   "n": 103,
    "toward": 50,
-   "pts": -0.08
+   "pts": -0.1
   }
  },
  "entries": {
@@ -11189,12 +11189,12 @@
   },
   "401873139": {
    "id": "401873139",
-   "frozen": false,
+   "frozen": true,
    "a": "NE",
    "h": "KC",
    "kickoff": "2026-12-22T01:15Z",
    "last": {
-    "at": "2026-12-21T18:54:33Z",
+    "at": "2026-12-22T01:06:48Z",
     "spread": -10.5,
     "ou": 36.5,
     "det": "KC -10.5"
@@ -11206,7 +11206,7 @@
     "det": "KC -10.5"
    },
    "call": {
-    "at": "2026-12-21T18:54:33Z",
+    "at": "2026-12-22T01:06:48Z",
     "v": {
      "pregame": 1,
      "live": 1,
@@ -11229,7 +11229,18 @@
     "pa": 17.9
    },
    "season": 2026,
-   "week": 15
+   "week": 15,
+   "frozen_at": "2026-12-22T01:17:08Z",
+   "final": {
+    "a": 23,
+    "h": 20,
+    "src": "nflverse"
+   },
+   "close": {
+    "spread": -10.5,
+    "ou": 36.5,
+    "src": "nflverse"
+   }
   }
  },
  "note": "Each call is the last GridIron prediction recorded before kickoff; the first line is the first one GridIron saw, not necessarily the opening line; the entry is GridIron's first call made beside a line, kept for good. Closing lines and scores come from nflverse."

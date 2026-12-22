@@ -1,4 +1,4 @@
-{"updated":"2026-12-21T18:54:33Z","note":"Opening and closing lines from ESPN game summaries, one book per game (spread is the home spread: negative when the home team is favoured). A stored game is never rewritten. \"none\" lists games whose summary carried no usable line, so they are not fetched again.",
+{"updated":"2026-12-22T16:38:58Z","note":"Opening and closing lines from ESPN game summaries, one book per game (spread is the home spread: negative when the home team is favoured). A stored game is never rewritten. \"none\" lists games whose summary carried no usable line, so they are not fetched again.",
 "games":{
  "401873124":{"a":"SF","at":"2026-12-18T15:42:36Z","book":"DraftKings","close":{"ou":50.5,"spread":9.5},"h":"LAC","open":{"ou":47.5,"spread":-2.5},"s":2026,"src":"slate","w":15},
  "401873125":{"a":"SEA","at":"2026-12-20T15:18:16Z","book":"DraftKings","close":{"ou":40.5,"spread":11.5},"h":"PHI","open":{"ou":43.5,"spread":-1.5},"s":2026,"src":"slate","w":15},
@@ -15,6 +15,7 @@
  "401873136":{"a":"DAL","at":"2026-12-21T18:54:33Z","book":"DraftKings","close":{"ou":52.5,"spread":-3.5},"h":"LA","open":{"ou":52.5,"spread":-5.5},"s":2026,"src":"slate","w":15},
  "401873137":{"a":"DEN","at":"2026-12-21T18:54:33Z","book":"DraftKings","close":{"ou":46.5,"spread":6.5},"h":"LV","open":{"ou":41.5,"spread":4.5},"s":2026,"src":"slate","w":15},
  "401873138":{"a":"DET","at":"2026-12-21T18:54:33Z","book":"DraftKings","close":{"ou":47.5,"spread":-3.5},"h":"MIN","open":{"ou":46.5,"spread":1.5},"s":2026,"src":"slate","w":15},
+ "401873139":{"a":"NE","at":"2026-12-22T16:38:58Z","book":"Draft Kings","close":{"ou":37.5,"spread":-11.5},"h":"KC","open":{"ou":45.5,"spread":-2.5},"s":2026,"src":"slate","w":15},
  "401873109":{"a":"MIN","at":"2026-12-13T04:03:29Z","book":"DraftKings","close":{"ou":39.5,"spread":4.5},"h":"NE","open":{"ou":43.5,"spread":-4.5},"s":2026,"src":"slate","w":14},
  "401873110":{"a":"ATL","at":"2026-12-14T00:52:58Z","book":"Draft Kings","close":{"ou":37.5,"spread":-3.0},"h":"CLE","open":{"ou":40.5,"spread":-1.5},"s":2026,"src":"slate","w":14},
  "401873111":{"a":"CHI","at":"2026-12-14T00:52:58Z","book":"Draft Kings","close":{"ou":39.5,"spread":16.5},"h":"MIA","open":{"ou":46.5,"spread":5.5},"s":2026,"src":"slate","w":14},
