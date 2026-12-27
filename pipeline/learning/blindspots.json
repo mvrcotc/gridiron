@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-26T15:42:30Z",
- "n": 2099,
+ "asof": "2026-12-27T16:08:32Z",
+ "n": 2101,
  "seasons": [
   2019,
   2026
@@ -32,7 +32,7 @@
    "rel": "The learning loop tunes these trust constants over whole seasons, where they barely matter.",
    "gain": -0.006,
    "gain_touched": -0.031,
-   "n_test": 1587,
+   "n_test": 1589,
    "n_touched": 288,
    "by_season": {
     "2021": -0.003,
@@ -60,21 +60,21 @@
    "rel": "Only the quarterback is in the model.",
    "gain": 0.013,
    "gain_touched": 0.014,
-   "n_test": 1587,
-   "n_touched": 1529,
+   "n_test": 1589,
+   "n_touched": 1531,
    "by_season": {
     "2021": 0.003,
     "2022": -0.013,
     "2023": 0.017,
     "2024": 0.056,
     "2025": 0.039,
-    "2026": -0.031
+    "2026": -0.032
    },
    "pos": 4,
-   "p": 0.1574,
+   "p": 0.1609,
    "beta": 0.617,
    "market": 0.307,
-   "n_flag": 2002,
+   "n_flag": 2004,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -88,7 +88,7 @@
    "rel": "Not in the model.",
    "gain": 0.01,
    "gain_touched": 0.027,
-   "n_test": 1587,
+   "n_test": 1589,
    "n_touched": 609,
    "by_season": {
     "2021": 0.122,
@@ -116,7 +116,7 @@
    "rel": "Flagged on the page, deliberately left out of the model after week-1 tests found no direction.",
    "gain": -0.002,
    "gain_touched": -0.025,
-   "n_test": 1587,
+   "n_test": 1589,
    "n_touched": 136,
    "by_season": {
     "2021": -0.005,
@@ -127,7 +127,7 @@
     "2026": 0.0
    },
    "pos": 1,
-   "p": 0.7281,
+   "p": 0.7276,
    "beta": -0.694,
    "market": 0.965,
    "n_flag": 183,
@@ -144,7 +144,7 @@
    "rel": "The loop's rest factor covers a rest gap between the teams; a short week is almost never one -- of 1,920 games since 2019, both sides shared it in 123 and only one side had it in 3.",
    "gain": -0.005,
    "gain_touched": -0.065,
-   "n_test": 1587,
+   "n_test": 1589,
    "n_touched": 108,
    "by_season": {
     "2021": 0.003,
@@ -152,10 +152,10 @@
     "2023": -0.018,
     "2024": -0.008,
     "2025": -0.011,
-    "2026": 0.009
+    "2026": 0.008
    },
    "pos": 3,
-   "p": 0.8066,
+   "p": 0.8091,
    "beta": -0.267,
    "market": 0.093,
    "n_flag": 137,
@@ -172,7 +172,7 @@
    "rel": "Not in the model.",
    "gain": 0.004,
    "gain_touched": 0.007,
-   "n_test": 1587,
+   "n_test": 1589,
    "n_touched": 97,
    "by_season": {
     "2021": 0.022,
@@ -183,7 +183,7 @@
     "2026": -0.019
    },
    "pos": 4,
-   "p": 0.3173,
+   "p": 0.3233,
    "beta": -1.143,
    "market": 0.084,
    "n_flag": 142,
@@ -199,22 +199,22 @@
    "form": "shift",
    "rel": "The model uses one flat home edge.",
    "gain": -0.008,
-   "gain_touched": -0.013,
-   "n_test": 1587,
-   "n_touched": 333,
+   "gain_touched": -0.012,
+   "n_test": 1589,
+   "n_touched": 334,
    "by_season": {
     "2021": 0.005,
     "2022": -0.043,
     "2023": -0.002,
     "2024": 0.001,
     "2025": -0.001,
-    "2026": -0.008
+    "2026": -0.007
    },
    "pos": 2,
-   "p": 0.8936,
+   "p": 0.8911,
    "beta": -0.233,
    "market": 0.208,
-   "n_flag": 432,
+   "n_flag": 433,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -228,7 +228,7 @@
    "rel": "Shown on the page, not in the model.",
    "gain": -0.031,
    "gain_touched": -0.085,
-   "n_test": 1587,
+   "n_test": 1589,
    "n_touched": 551,
    "by_season": {
     "2021": 0.054,
@@ -256,21 +256,21 @@
    "rel": "GridIron's ratings use weekly team box scores, team EPA included; play-by-play is not in the model.",
    "gain": -0.025,
    "gain_touched": -0.025,
-   "n_test": 1587,
-   "n_touched": 1587,
+   "n_test": 1589,
+   "n_touched": 1589,
    "by_season": {
     "2021": 0.18,
     "2022": -0.036,
     "2023": -0.132,
     "2024": -0.053,
     "2025": -0.048,
-    "2026": -0.071
+    "2026": -0.069
    },
    "pos": 1,
-   "p": 0.7196,
+   "p": 0.7176,
    "beta": 23.367,
    "market": 16.686,
-   "n_flag": 2099,
+   "n_flag": 2101,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -284,8 +284,8 @@
    "rel": "Only the flat backup-quarterback term is in the model.",
    "gain": -0.001,
    "gain_touched": -0.001,
-   "n_test": 1587,
-   "n_touched": 1387,
+   "n_test": 1589,
+   "n_touched": 1389,
    "by_season": {
     "2021": -0.006,
     "2022": -0.014,
@@ -295,10 +295,10 @@
     "2026": -0.028
    },
    "pos": 2,
-   "p": 0.5667,
+   "p": 0.5707,
    "beta": 11.579,
    "market": 9.086,
-   "n_flag": 1828,
+   "n_flag": 1830,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -312,21 +312,21 @@
    "rel": "The ratings shrink turnovers hard already; this checks whether they shrink them enough.",
    "gain": -0.01,
    "gain_touched": -0.012,
-   "n_test": 1587,
-   "n_touched": 1331,
+   "n_test": 1589,
+   "n_touched": 1332,
    "by_season": {
     "2021": -0.038,
     "2022": 0.01,
     "2023": -0.012,
     "2024": 0.011,
     "2025": -0.028,
-    "2026": 0.0
+    "2026": 0.001
    },
-   "pos": 2,
-   "p": 0.9045,
+   "pos": 3,
+   "p": 0.903,
    "beta": -0.092,
    "market": -0.019,
-   "n_flag": 1767,
+   "n_flag": 1768,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -1796,6 +1796,18 @@
    "pbp": 0.01,
    "qb_value": 0.01,
    "to_luck": -1.67
+  },
+  "2026_16_CIN_IND": {
+   "starters_out": -0.07,
+   "pbp": -0.06,
+   "qb_value": -0.03
+  },
+  "2026_16_WAS_MIN": {
+   "starters_out": 0.82,
+   "primetime": 1.0,
+   "pbp": 0.05,
+   "qb_value": 0.03,
+   "to_luck": 1.0
   }
  },
  "counts": {
