@@ -1,15 +1,15 @@
 [
  {
-  "id": "R2026-15:live:live_market",
+  "id": "R2026-16:live:live_market",
   "model": "live",
   "category": "live_market",
   "name": "Betting line in the live margin",
   "title": "Betting line in the live margin off (GridIron's own margin) → betting line 100%, GridIron 0%",
   "status": "open",
-  "created": "2026-12-22",
+  "created": "2026-12-29",
   "cutoff": [
    2026,
-   15
+   16
   ],
   "reason": "switches a factor on",
   "from_params": {
@@ -31,22 +31,22 @@
     "w_market": 1.0
    }
   },
-  "summary": "Betting line in the live margin off (GridIron's own margin) → betting line 100%, GridIron 0%: win-probability log loss 0.4639 → 0.4550; 99.6% confidence after correcting for 8 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
+  "summary": "Betting line in the live margin off (GridIron's own margin) → betting line 100%, GridIron 0%: win-probability log loss 0.4625 → 0.4538; 99.6% confidence after correcting for 8 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
   "pros": [
    {
-    "text": "Lower win-probability log loss on 1040 games it never saw: 0.4639 → 0.4550",
-    "pts": 3.94
+    "text": "Lower win-probability log loss on 1056 games it never saw: 0.4625 → 0.4538",
+    "pts": 3.95
    },
    {
     "text": "Better in 4 seasons, more than the 3 required",
     "pts": 0.5
    },
    {
-    "text": "Also improves win-probability Brier score (0.1548 → 0.1510)",
+    "text": "Also improves win-probability Brier score (0.1542 → 0.1505)",
     "pts": 0.5
    },
    {
-    "text": "Also improves final-margin error (6.903 → 6.764)",
+    "text": "Also improves final-margin error (6.893 → 6.755)",
     "pts": 0.5
    }
   ],
@@ -60,20 +60,20 @@
     "pts": 2.0
    }
   ],
-  "net": 2.44,
+  "net": 2.45,
   "m": 8
  },
  {
-  "id": "R2026-15:live:live_market_total",
+  "id": "R2026-16:live:live_market_total",
   "model": "live",
   "category": "live_market_total",
   "name": "Betting total in the live total",
   "title": "Betting total in the live total off (GridIron's own total) → betting line 100%, GridIron 0%",
   "status": "open",
-  "created": "2026-12-22",
+  "created": "2026-12-29",
   "cutoff": [
    2026,
-   15
+   16
   ],
   "reason": "switches a factor on",
   "from_params": {
@@ -91,10 +91,10 @@
     "w_market": 1.0
    }
   },
-  "summary": "Betting total in the live total off (GridIron's own total) → betting line 100%, GridIron 0%: final-total error 7.318 → 7.190; 99.6% confidence after correcting for 8 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
+  "summary": "Betting total in the live total off (GridIron's own total) → betting line 100%, GridIron 0%: final-total error 7.306 → 7.174; 99.6% confidence after correcting for 8 ideas tested (need 95%); better in 4 of 4 seasons with 48+ games",
   "pros": [
    {
-    "text": "Lower final-total error on 1040 games it never saw: 7.318 → 7.190",
+    "text": "Lower final-total error on 1056 games it never saw: 7.306 → 7.174",
     "pts": 4.0
    },
    {
@@ -116,16 +116,16 @@
   "m": 8
  },
  {
-  "id": "R2026-15:players:pl_script",
+  "id": "R2026-16:players:pl_script",
   "model": "players",
   "category": "pl_script",
   "name": "Game script",
   "title": "Game script ×1 → ×0",
   "status": "open",
-  "created": "2026-12-22",
+  "created": "2026-12-29",
   "cutoff": [
    2026,
-   15
+   16
   ],
   "reason": "switches a factor off",
   "from_params": {
@@ -134,11 +134,11 @@
   "to_params": {
    "script_scale": 0.0
   },
-  "summary": "Game script ×1 → ×0: expected PPR points error 4.576 → 4.573; 97.0% confidence after correcting for 10 ideas tested (need 95%); better in 3 of 4 seasons with 500+ player-weeks",
+  "summary": "Game script ×1 → ×0: expected PPR points error 4.571 → 4.567; 98.8% confidence after correcting for 10 ideas tested (need 95%); better in 3 of 4 seasons with 500+ player-weeks",
   "pros": [
    {
-    "text": "Lower expected PPR points error on 17314 player-weeks it never saw: 4.576 → 4.573",
-    "pts": 2.35
+    "text": "Lower expected PPR points error on 17579 player-weeks it never saw: 4.571 → 4.567",
+    "pts": 2.41
    },
    {
     "text": "Simpler: removes a factor",
@@ -159,7 +159,7 @@
     "pts": 0.5
    }
   ],
-  "net": 0.85,
+  "net": 0.91,
   "m": 10
  }
 ]

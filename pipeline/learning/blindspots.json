@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-28T20:08:31Z",
- "n": 2110,
+ "asof": "2026-12-29T17:07:38Z",
+ "n": 2111,
  "seasons": [
   2019,
   2026
@@ -21,7 +21,7 @@
   "bootstrap": 2000,
   "correction": "Holm"
  },
- "sd": 13.11,
+ "sd": 13.1,
  "candidates": [
   {
    "id": "early",
@@ -32,7 +32,7 @@
    "rel": "The learning loop tunes these trust constants over whole seasons, where they barely matter.",
    "gain": -0.006,
    "gain_touched": -0.031,
-   "n_test": 1598,
+   "n_test": 1599,
    "n_touched": 288,
    "by_season": {
     "2021": -0.003,
@@ -58,23 +58,23 @@
    "why": "The game model adjusts for a backup quarterback and nothing else; a team missing its left tackle, top receiver and best corner is rated as if all three were playing.",
    "form": "shift",
    "rel": "Only the quarterback is in the model.",
-   "gain": 0.013,
+   "gain": 0.012,
    "gain_touched": 0.013,
-   "n_test": 1598,
-   "n_touched": 1540,
+   "n_test": 1599,
+   "n_touched": 1541,
    "by_season": {
     "2021": 0.003,
     "2022": -0.013,
     "2023": 0.017,
     "2024": 0.056,
     "2025": 0.039,
-    "2026": -0.031
+    "2026": -0.036
    },
    "pos": 4,
-   "p": 0.1604,
+   "p": 0.1859,
    "beta": 0.617,
    "market": 0.307,
-   "n_flag": 2013,
+   "n_flag": 2014,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -86,23 +86,23 @@
    "why": "Ratings carry last season forward; a new staff can change a team faster than the carryover allows.",
    "form": "shift",
    "rel": "Not in the model.",
-   "gain": 0.012,
-   "gain_touched": 0.033,
-   "n_test": 1598,
-   "n_touched": 613,
+   "gain": 0.011,
+   "gain_touched": 0.03,
+   "n_test": 1599,
+   "n_touched": 614,
    "by_season": {
     "2021": 0.122,
     "2022": 0.042,
     "2023": -0.026,
     "2024": -0.02,
     "2025": -0.034,
-    "2026": -0.011
+    "2026": -0.019
    },
    "pos": 2,
-   "p": 0.3578,
+   "p": 0.3738,
    "beta": 1.775,
    "market": 0.853,
-   "n_flag": 804,
+   "n_flag": 805,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -116,7 +116,7 @@
    "rel": "Flagged on the page, deliberately left out of the model after week-1 tests found no direction.",
    "gain": -0.002,
    "gain_touched": -0.025,
-   "n_test": 1598,
+   "n_test": 1599,
    "n_touched": 136,
    "by_season": {
     "2021": -0.005,
@@ -144,7 +144,7 @@
    "rel": "The loop's rest factor covers a rest gap between the teams; a short week is almost never one -- of 1,920 games since 2019, both sides shared it in 123 and only one side had it in 3.",
    "gain": -0.005,
    "gain_touched": -0.065,
-   "n_test": 1598,
+   "n_test": 1599,
    "n_touched": 108,
    "by_season": {
     "2021": 0.003,
@@ -172,7 +172,7 @@
    "rel": "Not in the model.",
    "gain": 0.003,
    "gain_touched": -0.004,
-   "n_test": 1598,
+   "n_test": 1599,
    "n_touched": 98,
    "by_season": {
     "2021": 0.022,
@@ -180,10 +180,10 @@
     "2023": -0.007,
     "2024": 0.013,
     "2025": 0.004,
-    "2026": -0.022
+    "2026": -0.023
    },
    "pos": 4,
-   "p": 0.3513,
+   "p": 0.3558,
    "beta": -1.143,
    "market": 0.084,
    "n_flag": 143,
@@ -200,21 +200,21 @@
    "rel": "The model uses one flat home edge.",
    "gain": -0.008,
    "gain_touched": -0.012,
-   "n_test": 1598,
-   "n_touched": 335,
+   "n_test": 1599,
+   "n_touched": 336,
    "by_season": {
     "2021": 0.005,
     "2022": -0.043,
     "2023": -0.002,
     "2024": 0.001,
     "2025": -0.001,
-    "2026": -0.005
+    "2026": -0.006
    },
    "pos": 2,
-   "p": 0.8836,
+   "p": 0.8861,
    "beta": -0.233,
    "market": 0.208,
-   "n_flag": 434,
+   "n_flag": 435,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -228,7 +228,7 @@
    "rel": "Shown on the page, not in the model.",
    "gain": -0.031,
    "gain_touched": -0.084,
-   "n_test": 1598,
+   "n_test": 1599,
    "n_touched": 554,
    "by_season": {
     "2021": 0.054,
@@ -254,23 +254,23 @@
    "why": "Box-score ratings see totals; play-by-play sees every down, so a team that moves the ball steadily but lost on a few big plays is rated on how it played, not on the scoreboard. It is what sharper models are built on.",
    "form": "shift",
    "rel": "GridIron's ratings use weekly team box scores, team EPA included; play-by-play is not in the model.",
-   "gain": -0.027,
-   "gain_touched": -0.027,
-   "n_test": 1598,
-   "n_touched": 1598,
+   "gain": -0.028,
+   "gain_touched": -0.028,
+   "n_test": 1599,
+   "n_touched": 1599,
    "by_season": {
     "2021": 0.18,
     "2022": -0.036,
     "2023": -0.132,
     "2024": -0.053,
     "2025": -0.048,
-    "2026": -0.077
+    "2026": -0.083
    },
    "pos": 1,
-   "p": 0.7276,
+   "p": 0.7371,
    "beta": 23.367,
    "market": 16.686,
-   "n_flag": 2110,
+   "n_flag": 2111,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -284,21 +284,21 @@
    "rel": "Only the flat backup-quarterback term is in the model.",
    "gain": -0.001,
    "gain_touched": -0.001,
-   "n_test": 1598,
-   "n_touched": 1398,
+   "n_test": 1599,
+   "n_touched": 1399,
    "by_season": {
     "2021": -0.006,
     "2022": -0.014,
     "2023": 0.0,
     "2024": 0.009,
     "2025": 0.028,
-    "2026": -0.026
+    "2026": -0.027
    },
    "pos": 2,
-   "p": 0.5617,
+   "p": 0.5662,
    "beta": 11.579,
    "market": 9.086,
-   "n_flag": 1839,
+   "n_flag": 1840,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -312,8 +312,8 @@
    "rel": "The ratings shrink turnovers hard already; this checks whether they shrink them enough.",
    "gain": -0.01,
    "gain_touched": -0.011,
-   "n_test": 1598,
-   "n_touched": 1337,
+   "n_test": 1599,
+   "n_touched": 1338,
    "by_season": {
     "2021": -0.038,
     "2022": 0.01,
@@ -323,10 +323,10 @@
     "2026": 0.001
    },
    "pos": 3,
-   "p": 0.9015,
+   "p": 0.903,
    "beta": -0.092,
    "market": -0.019,
-   "n_flag": 1773,
+   "n_flag": 1774,
    "p_adj": 1.0,
    "verdict": "clear",
    "proposed": null
@@ -1864,6 +1864,14 @@
    "pbp": -0.05,
    "qb_value": -0.01,
    "to_luck": 0.67
+  },
+  "2026_16_NYG_DET": {
+   "starters_out": 2.43,
+   "new_coach": 1.0,
+   "primetime": 1.0,
+   "pbp": 0.06,
+   "qb_value": 0.01,
+   "to_luck": -1.67
   }
  },
  "counts": {
